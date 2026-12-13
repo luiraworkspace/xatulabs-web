@@ -31,7 +31,7 @@ p{margin:0 0 1em}
 .cabecera{padding:1.25rem 0}
 .cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .marca{display:inline-flex;align-items:center;gap:.6rem;color:var(--tinta);text-decoration:none;font-family:var(--titulos);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
-.marca svg{width:2.1rem;height:2.1rem;flex:none}
+.marca svg{width:2.4rem;height:2.4rem;flex:none}
 
 /* Portada: una sola pantalla */
 .portada{padding:3rem 0 4.5rem}
