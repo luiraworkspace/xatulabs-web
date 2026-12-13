@@ -13,7 +13,8 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 var(--texto)}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.6 var(--texto);min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto}
 img,svg{display:block;max-width:100%;height:auto}
 a{color:var(--rojo);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
