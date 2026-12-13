@@ -83,3 +83,12 @@ dl.datos dd{margin:0}
 @media (prefers-reduced-motion:no-preference){a,.boton{transition:background-color .15s,color .15s}}
 .juego--cabecera{margin:0 0 2rem}
 .juego--cabecera .juego-pie{justify-content:center}
+/* Ficha de app */
+.app{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.25rem;align-items:start;background:var(--blanco);border-radius:1rem;padding:1.5rem;max-width:46rem}
+.app img{width:4.5rem;height:4.5rem;border-radius:1.1rem;background:#000}
+.app h3{margin:0 0 .15em;font-size:1.5rem}
+.app-sub{color:var(--gris);margin:0 0 .75em}
+.app-pie{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin:0}
+.app-pie .sello{margin:0}
+.app a{font-weight:600}
+@media (min-width:48rem){.app{grid-template-columns:6rem minmax(0,1fr);padding:2rem}.app img{width:6rem;height:6rem;border-radius:1.4rem}}

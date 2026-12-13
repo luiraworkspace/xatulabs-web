@@ -28,14 +28,15 @@ PUBLICAS = ['/', '/aviso-legal/', '/privacidad/', '/bulo/']
 BORRADORES = ['/bulo/privacidad/']
 PESO_MAX = 300 * 1024
 # Salidas permitidas: correo y webs de referencia citadas en los textos legales.
-DOMINIOS_FUERA = ('docs.github.com', 'developers.google.com', 'policies.google.com', 'www.aepd.es', 'play.google.com')
+DOMINIOS_FUERA = ('docs.github.com', 'developers.google.com', 'policies.google.com', 'www.aepd.es', 'play.google.com',
+                  'luiraworkspace.github.io')
 # Parejas texto/fondo de la paleta (estilo.css) y su mínimo WCAG: 4,5 texto normal, 3 texto grande.
 PALETA = {'papel': '#F7F2E8', 'papel2': '#EFE7D6', 'tinta': '#1A1A22', 'gris': '#5B5B66', 'rojo': '#C8243B',
           'rojo_hover': '#A91D32', 'maiz': '#F2C230', 'blanco': '#FFFFFF', 'claro': '#D9D4CA',
           'pendiente': '#FBE3A0'}
 PAREJAS = [('tinta', 'papel', 4.5), ('gris', 'papel', 4.5), ('rojo', 'papel', 4.5), ('tinta', 'papel2', 4.5),
            ('gris', 'papel2', 4.5), ('rojo', 'papel2', 4.5), ('blanco', 'rojo', 4.5), ('blanco', 'rojo_hover', 4.5),
-           ('papel', 'tinta', 4.5), ('claro', 'tinta', 4.5), ('tinta', 'maiz', 4.5), ('tinta', 'pendiente', 4.5),
+           ('papel', 'tinta', 4.5), ('claro', 'tinta', 4.5), ('tinta', 'maiz', 4.5), ('tinta', 'pendiente', 4.5), ('gris', 'blanco', 4.5), ('rojo', 'blanco', 4.5),
            ('maiz', 'tinta', 3.0)]
 # Palabras que delatan notas internas, guardadas como huella (sha256, 16 cifras) para no publicarlas aquí.
 INTERNAS = {'06de3d7d2a087d85', '124fbb258a375b70', '1883b2cdb4a47a93', '3928d2fb50c11791', '693b286515bd1dd0', '7186b6e1e1384449', 'b79ef71a20c7d5e1', 'c857d09db23e6822'}
