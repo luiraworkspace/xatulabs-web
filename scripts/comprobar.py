@@ -38,8 +38,9 @@ PAREJAS = [('tinta', 'papel', 4.5), ('gris', 'papel', 4.5), ('rojo', 'papel', 4.
            ('gris', 'papel2', 4.5), ('rojo', 'papel2', 4.5), ('blanco', 'rojo', 4.5), ('blanco', 'rojo_hover', 4.5),
            ('papel', 'tinta', 4.5), ('claro', 'tinta', 4.5), ('tinta', 'maiz', 4.5), ('tinta', 'pendiente', 4.5), ('gris', 'blanco', 4.5), ('rojo', 'blanco', 4.5),
            ('maiz', 'tinta', 3.0)]
-# Palabras que delatan notas internas, guardadas como huella (sha256, 16 cifras) para no publicarlas aquí.
-INTERNAS = {'06de3d7d2a087d85', '124fbb258a375b70', '1883b2cdb4a47a93', '3928d2fb50c11791', '693b286515bd1dd0', '7186b6e1e1384449', 'b79ef71a20c7d5e1', 'c857d09db23e6822'}
+# Palabras que delatan notas internas, guardadas como huella (sha256, 16 cifras) para no publicarlas aquí. El apellido
+# del titular salió de la lista el 13-dic-2026: va en el aviso legal, como en la web de Luira.
+INTERNAS = {'124fbb258a375b70', '1883b2cdb4a47a93', '3928d2fb50c11791', '693b286515bd1dd0', '7186b6e1e1384449', 'b79ef71a20c7d5e1', 'c857d09db23e6822'}
 VACIOS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 
