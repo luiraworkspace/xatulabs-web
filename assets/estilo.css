@@ -9,7 +9,7 @@
   --rojo:#C8243B; --maiz:#F2C230; --blanco:#FFFFFF;
   --titulos:"Bricolage Grotesque",system-ui,"Segoe UI",Roboto,sans-serif;
   --texto:"Figtree",system-ui,"Segoe UI",Roboto,sans-serif;
-  --ancho:68rem;
+  --ancho:68rem; --claro:#D9D4CA;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -32,30 +32,21 @@ p{margin:0 0 1em}
 .cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .marca{display:inline-flex;align-items:center;gap:.6rem;color:var(--tinta);text-decoration:none;font-family:var(--titulos);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
 .marca svg{width:2.1rem;height:2.1rem;flex:none}
-.nav{display:flex;gap:1.25rem;flex-wrap:wrap}
-.nav a{color:var(--tinta);text-decoration:none;font-weight:600}
-.nav a:hover{text-decoration:underline}
 
-/* Portada */
-.heroe{padding:3.5rem 0 4rem}
-.heroe h1 em{font-style:normal;color:var(--rojo)}
-.entradilla{font-size:clamp(1.1rem,2.4vw,1.35rem);max-width:38rem;color:var(--gris)}
-.subrayado{background:linear-gradient(transparent 70%,var(--maiz) 70%,var(--maiz) 92%,transparent 92%);padding:0 .1em}
-.seccion{padding:3.5rem 0}
-.seccion--suave{background:var(--papel-2)}
-.etiqueta{display:inline-block;font:600 .8rem/1 var(--texto);letter-spacing:.08em;text-transform:uppercase;color:var(--rojo);margin-bottom:.9rem}
-
-.tarjeta{background:var(--tinta);color:var(--papel);border-radius:1.25rem;padding:2rem;display:grid;gap:1.5rem;grid-template-columns:1fr}
-.tarjeta h3{color:var(--papel);font-size:clamp(1.5rem,3.5vw,2rem)}
-.tarjeta p{color:#D9D4CA}
-.sello{display:inline-block;background:var(--maiz);color:var(--tinta);font-weight:600;font-size:.85rem;padding:.35rem .75rem;border-radius:999px;margin-bottom:1rem}
-.rejilla{display:grid;gap:1.25rem;grid-template-columns:1fr}
-.punto{border-top:3px solid var(--tinta);padding-top:1rem}
-.punto h3{margin-bottom:.35em}
-.punto p{color:var(--gris);margin:0}
+/* Portada: una sola pantalla */
+.portada{padding:3rem 0 4.5rem}
+.portada h1{max-width:14ch;margin-bottom:2.5rem}
+.tarjeta{background:var(--tinta);color:var(--papel);border-radius:1rem;padding:1.75rem;max-width:40rem}
+.tarjeta h2{color:var(--papel);font-size:clamp(1.4rem,3.5vw,1.9rem)}
+.tarjeta p{color:var(--claro);margin:0}
+.sello{display:inline-block;background:var(--maiz);color:var(--tinta);font-weight:600;font-size:.85rem;padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem}
+.contacto{margin-top:2.5rem;font-size:1.15rem}
+.contacto a{font-weight:600}
+.entradilla{font-size:clamp(1.1rem,2.4vw,1.3rem);color:var(--gris)}
+.etiqueta{display:block;font-weight:600;color:var(--rojo);margin-bottom:.5rem}
 .boton{display:inline-block;background:var(--rojo);color:var(--blanco);text-decoration:none;font-weight:600;padding:.85rem 1.4rem;border-radius:.75rem}
 .boton:hover{background:#A91D32;text-decoration:none}
-.correo{font-family:var(--titulos);font-weight:800;font-size:clamp(1.4rem,5vw,2.4rem);color:var(--tinta);text-decoration-color:var(--rojo);word-break:break-word}
+@media (min-width:48rem){.portada{padding:6rem 0 7rem}.tarjeta{padding:2.25rem}}
 
 /* Páginas de texto (legales) */
 .documento{padding:2rem 0 4rem}
@@ -79,9 +70,4 @@ dl.datos dd{margin:0}
 .pie a{color:var(--papel)}
 .pie nav{display:flex;gap:1.25rem;flex-wrap:wrap}
 
-@media (min-width:48rem){
-  .tarjeta{grid-template-columns:1.4fr 1fr;align-items:center;padding:2.75rem}
-  .rejilla{grid-template-columns:repeat(3,1fr)}
-  .heroe{padding:5rem 0 5.5rem}
-}
 @media (prefers-reduced-motion:no-preference){a,.boton{transition:background-color .15s,color .15s}}
