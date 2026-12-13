@@ -1,3 +1,3 @@
 User-agent: *
-Disallow: /bulo/
+Disallow: /bulo/privacidad/
 Sitemap: https://xatulabs.es/sitemap.xml

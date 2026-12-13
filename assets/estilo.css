@@ -36,9 +36,19 @@ p{margin:0 0 1em}
 /* Portada: una sola pantalla */
 .portada{padding:3rem 0 4.5rem}
 .portada h1{max-width:14ch;margin-bottom:2.5rem}
-.tarjeta{background:var(--tinta);color:var(--papel);border-radius:1rem;padding:1.75rem;max-width:40rem}
-.tarjeta h2{color:var(--papel);font-size:clamp(1.4rem,3.5vw,1.9rem)}
-.tarjeta p{color:var(--claro);margin:0}
+.portada section{margin-bottom:3rem}
+.portada h2{font-size:clamp(1.5rem,3.5vw,2rem)}
+/* Ficha de juego: con los colores del propio juego */
+.juego{background:#141f21;color:#fdf3d8;border-radius:1rem;overflow:hidden;max-width:46rem}
+.juego img{width:100%;padding:1.5rem 1rem 0}
+.juego-texto{padding:.5rem 1.75rem 1.75rem}
+.juego-granja{color:#8fa5a3;margin:0;text-align:center}
+.juego-titulo{font-size:clamp(3rem,10vw,4.5rem);letter-spacing:.14em;text-align:center;color:#fdf3d8;margin:.1em 0 .35em;padding-left:.14em}
+.juego p{color:#d9e0dc}
+.juego-pie{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin:0}
+.juego-pie .sello{background:#f2cc5e;color:#17282a;margin:0}
+.juego a{color:#f2cc5e;font-weight:600}
+.vacio{color:var(--gris)}
 .sello{display:inline-block;background:var(--maiz);color:var(--tinta);font-weight:600;font-size:.85rem;padding:.3rem .7rem;border-radius:999px;margin-bottom:1rem}
 .contacto{margin-top:2.5rem;font-size:1.15rem}
 .contacto a{font-weight:600}
@@ -46,7 +56,7 @@ p{margin:0 0 1em}
 .etiqueta{display:block;font-weight:600;color:var(--rojo);margin-bottom:.5rem}
 .boton{display:inline-block;background:var(--rojo);color:var(--blanco);text-decoration:none;font-weight:600;padding:.85rem 1.4rem;border-radius:.75rem}
 .boton:hover{background:#A91D32;text-decoration:none}
-@media (min-width:48rem){.portada{padding:6rem 0 7rem}.tarjeta{padding:2.25rem}}
+@media (min-width:48rem){.portada{padding:5rem 0 6rem}.juego-texto{padding:.5rem 2.5rem 2.25rem}}
 
 /* Páginas de texto (legales) */
 .documento{padding:2rem 0 4rem}
@@ -71,3 +81,5 @@ dl.datos dd{margin:0}
 .pie nav{display:flex;gap:1.25rem;flex-wrap:wrap}
 
 @media (prefers-reduced-motion:no-preference){a,.boton{transition:background-color .15s,color .15s}}
+.juego--cabecera{margin:0 0 2rem}
+.juego--cabecera .juego-pie{justify-content:center}

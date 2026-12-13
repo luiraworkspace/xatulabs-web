@@ -24,8 +24,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
-PUBLICAS = ['/', '/aviso-legal/', '/privacidad/']
-BORRADORES = ['/bulo/', '/bulo/privacidad/']
+PUBLICAS = ['/', '/aviso-legal/', '/privacidad/', '/bulo/']
+BORRADORES = ['/bulo/privacidad/']
 PESO_MAX = 300 * 1024
 # Salidas permitidas: correo y webs de referencia citadas en los textos legales.
 DOMINIOS_FUERA = ('docs.github.com', 'developers.google.com', 'policies.google.com', 'www.aepd.es', 'play.google.com')
@@ -177,11 +177,11 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
                 fallos.append(f'[rutas] falta {fijo}')
 
         # 2. borradores: fuera de la portada, con noindex, fuera del sitemap
-        portada = paginas.get('/', '')
         sitemap = (carpeta / 'sitemap.xml').read_text(encoding='utf-8') if (carpeta / 'sitemap.xml').exists() else ''
         for ruta in BORRADORES:
-            if re.search(r'href="' + re.escape(ruta), portada):
-                fallos.append(f'[borrador] la portada enlaza {ruta}')
+            for publica in PUBLICAS:
+                if re.search(r'href="' + re.escape(ruta), paginas.get(publica, '')):
+                    fallos.append(f'[borrador] {publica} enlaza {ruta}')
             if ruta in sitemap:
                 fallos.append(f'[borrador] {ruta} está en el sitemap')
             html = paginas.get(ruta, '')
@@ -272,8 +272,8 @@ def controles() -> int:
     """Cada control estropea una copia y exige que salte su comprobación."""
     casos = [
         ('borrar una página', '[rutas]', lambda d: (d / 'privacidad' / 'index.html').unlink()),
-        ('enlazar el borrador desde la portada', '[borrador]',
-         lambda d: _sustituir(d / 'index.html', '</main>', '<a href="/bulo/">x</a></main>')),
+        ('enlazar el borrador desde una página pública', '[borrador]',
+         lambda d: _sustituir(d / 'bulo' / 'index.html', '</main>', '<a href="/bulo/privacidad/">x</a></main>')),
         ('cargar Google Fonts', '[terceros]',
          lambda d: _sustituir(d / 'index.html', '</head>',
                               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter"></head>')),
