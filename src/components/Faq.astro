@@ -1,0 +1,19 @@
+---
+// Preguntas frecuentes desplegables. La misma lista sale como FAQPage en los datos estructurados de la página.
+export interface Pregunta { p: string; r: string }
+interface Props { preguntas: Pregunta[]; titulo?: string }
+const { preguntas, titulo = 'Preguntas frecuentes' } = Astro.props;
+---
+<section class="seccion" aria-labelledby="titulo-faq">
+  <div class="envoltura estrecha">
+    <h2 id="titulo-faq">{titulo}</h2>
+    <div class="faq">
+      {preguntas.map((x) => (
+        <details>
+          <summary>{x.p}</summary>
+          <p>{x.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

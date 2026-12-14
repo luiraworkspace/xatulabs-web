@@ -1,0 +1,16 @@
+---
+// Precio en forma de comanda. Sin «importe», sale «A consultar» (los precios que faltan están en el README).
+import { COBRO_TEXTO, type Cobro } from '../datos/servicios';
+interface Props { cobro: Cobro; nota?: string; importe?: string }
+const { cobro, nota, importe } = Astro.props;
+const periodo = cobro === 'suscripcion' ? 'al mes' : cobro === 'pago-unico' ? 'una vez' : '';
+const etiqueta = importe ? ['+ IVA', periodo].filter(Boolean).join(', ') : periodo;
+---
+<div class="precio">
+  <p class="nota">lo que cuesta</p>
+  <p class="precio-modelo">{COBRO_TEXTO[cobro]}</p>
+  {importe
+    ? <p class="precio-importe">Desde {importe} {etiqueta && <small>{etiqueta}</small>}</p>
+    : <p class="precio-importe">A consultar {periodo && <small>{periodo}</small>}</p>}
+  {nota && <p class="precio-nota">{nota}</p>}
+</div>

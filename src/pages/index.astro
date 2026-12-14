@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Movil from '../components/Movil.astro';
+import Icono from '../components/Icono.astro';
+import Llamada from '../components/Llamada.astro';
+import Subrayado from '../components/Subrayado.astro';
+import FlechaMano from '../components/FlechaMano.astro';
+import XatuAsoma from '../components/XatuAsoma.astro';
+import { SERVICIOS, OBJETIVOS } from '../datos/servicios';
+
+const porObjetivo = (o: string) => SERVICIOS.filter((s) => s.objetivo === o);
+---
+<Base
+  titulo="Xatu Labs · Webs, cartas digitales y reseñas para negocios de Asturias"
+  descripcion="Webs, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, tótems de reseñas, tiendas online y apps para bares, restaurantes y comercios de Asturias. Desde Oviedo."
+>
+  <section class="heroe">
+    <div class="envoltura heroe-rejilla">
+      <div>
+        <p class="etiqueta">desde Oviedo, pa los negocios de aquí</p>
+        <h1>Tu negocio, en el <Subrayado>móvil</Subrayado> de quien pasa por la puerta.</h1>
+        <p class="entradilla">Hacemos webs, cartas con QR, tótems de reseñas y apps para bares, sidrerías y tiendas de Asturias. Lo montamos con tu imagen y, cuando haya que cambiar algo, nos escribes a nosotros.</p>
+        <p class="heroe-botones">
+          <a class="boton" href="/hosteleria/">Tengo un bar o restaurante</a>
+          <a class="boton boton--borde" href="/comercios/">Tengo una tienda</a>
+        </p>
+      </div>
+      <div class="heroe-visual">
+        <div class="movil-envoltorio">
+          <Movil src="/demo/carta/" titulo="Demostración de carta digital de un restaurante inventado" />
+          <div class="anotacion anotacion--izq">
+            <p class="nota">tócala, funciona</p>
+            <FlechaMano direccion="derecha" />
+          </div>
+          <div class="anotacion anotacion--der">
+            <FlechaMano direccion="izquierda" />
+            <p class="nota">y los precios<br>los cambias tú</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-puertas">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-puertas">¿Qué negocio tienes?</h2>
+        <p class="entradilla">Un bar y una zapatería no necesitan lo mismo. Empieza por lo tuyo.</p>
+      </div>
+      <div class="puertas">
+        <a class="puerta puerta--tinta" href="/hosteleria/">
+          <Icono nombre="plato" clase="icono" />
+          <h3>Bares, restaurantes y sidrerías</h3>
+          <p>La carta en el móvil del cliente, servilleteros con tu carta y tu imagen, un tótem en la barra para las reseñas y tu web con la ficha de Google.</p>
+          <ul><li>Carta QR y NFC</li><li>Servilleteros</li><li>Tótem de reseñas</li><li>Web</li></ul>
+          <span class="enlace-flecha">Lo de hostelería <Icono nombre="flecha" clase="icono icono--peque" /></span>
+        </a>
+        <a class="puerta" href="/comercios/">
+          <Icono nombre="bolsa" clase="icono" />
+          <h3>Tiendas y negocios de barrio</h3>
+          <p>Que salgas en Google Maps cuando alguien busca lo que vendes, vender también por internet y que los clientes contentos lo cuenten.</p>
+          <ul><li>Web</li><li>Tienda online</li><li>Ficha de Google</li><li>Reseñas</li></ul>
+          <span class="enlace-flecha">Lo de comercios <Icono nombre="flecha" clase="icono icono--peque" /></span>
+        </a>
+      </div>
+      <p class="otra-cosa">¿Lo tuyo es otra cosa? También hacemos <a href="/servicios/apps-y-juegos/">apps y juegos a medida</a>.</p>
+    </div>
+  </section>
+
+  <section class="seccion seccion--tinta" aria-labelledby="titulo-objetivos">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <p class="nota">lo que hacemos, sin rodeos</p>
+        <h2 id="titulo-objetivos">Que te encuentren, que te elijan y que te recomienden</h2>
+        <p class="entradilla">Todo lo que ofrecemos sirve para una de estas tres cosas.</p>
+      </div>
+      <div class="objetivos">
+        {(['encontrar', 'elegir', 'recomendar'] as const).map((o) => (
+          <div class="objetivo">
+            <h3>{OBJETIVOS[o].titulo}</h3>
+            <p>{OBJETIVOS[o].texto}</p>
+            <ul>
+              {porObjetivo(o).map((s) => (
+                <li><a href={`/servicios/${s.slug}/`}>{s.nombre} <Icono nombre="flecha" clase="icono icono--peque" /></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-pasos">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-pasos">Cómo trabajamos</h2>
+        <p class="entradilla">Desde el primer correo sabes qué te vamos a hacer, cuánto cuesta y para cuándo está.</p>
+      </div>
+      <div class="asoma-ancla">
+      <XatuAsoma estilo="right:7%;bottom:100%" />
+      <ol class="pasos pasos--4">
+        <li><h3>Un café</h3><p>Nos cuentas tu negocio. Si estás por Asturias, vamos a verlo.</p></li>
+        <li><h3>Una página con el precio</h3><p>Qué hacemos, cuánto cuesta y cuándo está. Sin presupuestos de veinte hojas.</p></li>
+        <li><h3>Lo ves funcionando</h3><p>Te lo enseñamos en tu móvil antes de publicarlo, y lo ajustamos hasta que te guste.</p></li>
+        <li><h3>Seguimos ahí</h3><p>¿Cambias el menú, el horario o el teléfono? Nos escribes y lo cambiamos.</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2 asoma-ancla" aria-labelledby="titulo-productos">
+    <XatuAsoma lado="derecha" estilo="top:18%" />
+    <div class="envoltura dos">
+      <div>
+        <p class="nota">hecho en casa</p>
+        <h2 id="titulo-productos">También tenemos apps propias</h2>
+        <p class="entradilla">Apuntaxi, el cuaderno de carreras para taxistas, sale pronto en Google Play. Las hicimos para nosotros, y con ellas probamos lo que luego os hacemos a vosotros.</p>
+        <p><a class="enlace-flecha" href="/productos/">Ver nuestros productos <Icono nombre="flecha" clase="icono icono--peque" /></a></p>
+      </div>
+      <article class="app">
+        <img src="/assets/apuntaxi/icono.webp" width="256" height="256" alt="Icono de Apuntaxi: un taxi amarillo">
+        <div>
+          <h3>Apuntaxi</h3>
+          <p class="app-sub">Cuaderno de carreras de taxi</p>
+          <p>Apunta cada carrera en un toque: turnos, propinas y resúmenes por semana y por mes. Sin cuentas ni anuncios.</p>
+          <p class="app-pie"><span class="sello">Pronto en Google Play</span> <a href="/productos/apuntaxi/">Más</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <Llamada />
+</Base>

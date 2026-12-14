@@ -1,0 +1,22 @@
+---
+// Iconos de trazo propios, 24×24, del color del texto.
+interface Props { nombre: string; clase?: string }
+const { nombre, clase = 'icono' } = Astro.props;
+const TRAZOS: Record<string, string> = {
+  web: 'M3 5h18v14H3z M3 9h18 M6 7h.01 M8.5 7h.01',
+  lupa: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z M15.5 15.5 21 21',
+  mapa: 'M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  carta: 'M6 3h12v18H6z M9 7h6 M9 11h6 M9 15h4',
+  bolsa: 'M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2',
+  estrella: 'M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z',
+  movil: 'M7 2h10v20H7z M11 18.5h2',
+  nfc: 'M8 8a6 6 0 0 1 0 8 M11.5 5.5a9.5 9.5 0 0 1 0 13 M4.5 10.5a2.5 2.5 0 0 1 0 3',
+  qr: 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2v2h-2z M18 14h2 M14 18h2v2 M18 18h2v2h-2',
+  plato: 'M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M3 20V4 M21 20v-7c-2 0-3-2-3-5s1-4 3-4',
+  check: 'M4 12.5 9.5 18 20 6',
+  flecha: 'M5 12h14 M13 6l6 6-6 6',
+  correo: 'M3 5h18v14H3z M3 6l9 7 9-7',
+};
+const d = TRAZOS[nombre] ?? TRAZOS.check;
+---
+<svg class={clase} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>

@@ -1,0 +1,14 @@
+---
+import Icono from './Icono.astro';
+import { COBRO_CORTO, type Servicio } from '../datos/servicios';
+interface Props { s: Servicio; nivel?: 'h2' | 'h3' }
+const { s, nivel = 'h3' } = Astro.props;
+const Titulo = nivel;
+---
+<a class="tarjeta" href={`/servicios/${s.slug}/`}>
+  <span class="tarjeta-icono"><Icono nombre={s.icono} /></span>
+  <Titulo class="tarjeta-titulo">{s.nombre}</Titulo>
+  <p>{s.resumen}</p>
+  {s.cobro !== 'por-definir' && <span class="sello sello--claro">{COBRO_CORTO[s.cobro]}</span>}
+  <span class="tarjeta-mas">Ver cómo funciona <Icono nombre="flecha" clase="icono icono--peque" /></span>
+</a>

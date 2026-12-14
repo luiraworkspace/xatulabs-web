@@ -1,0 +1,29 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+---
+<PaginaServicio
+  slug="apps-y-juegos"
+  titulo="Apps y juegos para el móvil, de la idea a Google Play"
+  entradilla="Si tu negocio necesita una app propia, o tienes la idea de un juego, la diseñamos, la programamos y la publicamos en la tienda con tu nombre. Sabemos hacerlo porque publicamos las nuestras."
+  descripcion="Desarrollo de apps y juegos para Android a medida en Asturias: diseño, programación, publicación en Google Play y mantenimiento."
+  incluye={[
+    'Diseño de la app pensando en quien la va a usar.',
+    'Programación y pruebas en móviles reales.',
+    'Publicación en Google Play: ficha, capturas y política de privacidad.',
+    'Mantenimiento y actualizaciones cuando cambie Android.',
+  ]}
+  preguntas={[
+    { p: '¿Necesito una app o me basta con una web?', r: 'Muchas veces basta con una web, y es más barata. Te lo decimos antes de empezar.' },
+    { p: '¿Y para iPhone?', r: 'Nuestras apps salen primero en Android. Si necesitas iPhone, lo vemos en la propuesta.' },
+    { p: '¿De quién es la app?', r: 'Tuya: se publica con tu nombre y en tu cuenta de desarrollador.' },
+  ]}
+>
+  <article slot="visual" class="app">
+    <img src="/assets/apuntaxi/icono.webp" width="256" height="256" alt="Icono de Apuntaxi: un taxi amarillo">
+    <div>
+      <h2>Apuntaxi</h2>
+      <p class="app-sub">Nuestra app para taxistas</p>
+      <p class="app-pie"><a href="/productos/apuntaxi/">Ver la app</a></p>
+    </div>
+  </article>
+</PaginaServicio>

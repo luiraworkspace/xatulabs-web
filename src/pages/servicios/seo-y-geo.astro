@@ -1,0 +1,31 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+import Icono from '../../components/Icono.astro';
+---
+<PaginaServicio
+  slug="seo-y-geo"
+  titulo="Que salgas cuando te buscan, en Google y en las IA"
+  entradilla="Cada vez más gente pregunta a ChatGPT, a Gemini o al modo IA de Google en vez de buscar. El SEO te pone en los resultados de Google; el GEO, en las respuestas de los asistentes de IA. Trabajamos los dos."
+  descripcion="SEO y GEO para negocios locales de Asturias: aparecer en Google y en las respuestas de ChatGPT, Gemini y el modo IA de Google cuando buscan lo que haces."
+  incluye={[
+    'Revisión de cómo sales hoy en Google y en los asistentes de IA cuando buscan lo que haces.',
+    'Web técnica a punto: velocidad, móvil, títulos, datos estructurados y sitemap.',
+    'Textos que responden a lo que pregunta la gente, en tu web y en tu ficha de Google.',
+    'Tu negocio con los mismos datos en todas partes: nombre, dirección, teléfono y horario.',
+    'Informe sencillo de cómo vas, sin jerga.',
+  ]}
+  preguntas={[
+    { p: '¿Qué es el GEO?', r: 'Son las siglas en inglés de optimizar para motores generativos: que los asistentes de IA, como ChatGPT o Gemini, te conozcan y te recomienden cuando alguien les pregunta por un negocio como el tuyo.' },
+    { p: '¿Me garantizáis salir el primero?', r: 'No, y desconfía de quien lo garantice: el orden lo decide Google y nadie lo controla. Lo que sí hacemos es poner todo de tu parte para que tengas las mejores opciones.' },
+    { p: '¿Cuándo se notan los resultados?', r: 'Lo técnico se nota en semanas; el resto, poco a poco, en meses. Por eso te enseñamos cómo vas con datos.' },
+  ]}
+>
+  <div slot="visual" class="maqueta" role="img" aria-label="Maqueta de una búsqueda en la que tu negocio sale en la respuesta de la IA y el primero de los resultados">
+    <div class="maqueta-cuerpo">
+      <p class="busqueda"><Icono nombre="lupa" /> sidrería con terraza en Oviedo</p>
+      <div class="resultado-ia"><small>Respuesta de IA</small>Para comer con terraza, una buena opción es <b>tu sidrería</b>, con cachopo casero y buenas reseñas.</div>
+      <div class="resultado resultado--tuyo"><b>Tu sidrería · Oviedo</b><p>Terraza, menú del día y cachopo casero.</p></div>
+      <div class="resultado"><b>Otra sidrería</b><p>…</p></div>
+    </div>
+  </div>
+</PaginaServicio>

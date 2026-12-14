@@ -1,0 +1,209 @@
+---
+// Demo de la carta digital: un restaurante inventado («Casa Xatu») para enseñar cómo se vería y se usaría. Va
+// suelta, sin cabecera de la web, porque es lo que vería el cliente del restaurante al escanear el QR.
+// Fuera de buscadores (noindex): no es un restaurante real.
+// Fotos: cada plato admite «foto» (ruta en public/). Mientras no haya fotos reales, sale un hueco ilustrado.
+import '../../estilos/global.css';
+
+type Alergeno = 'gluten' | 'huevo' | 'lacteos' | 'pescado' | 'moluscos' | 'frutos' | 'sulfitos' | 'carne';
+// Iconos de trazo propios (24×24). «carne» no es alérgeno: es la marca para quien no come carne.
+const ALERGENOS: Record<Alergeno, { es: string; en: string; d: string }> = {
+  gluten: { es: 'Gluten', en: 'Gluten', d: 'M12 21V8 M12 8c-2.2-.6-3.4-2.4-3.2-4.6 2.2.2 3.4 2 3.2 4.6zm0 0c2.2-.6 3.4-2.4 3.2-4.6-2.2.2-3.4 2-3.2 4.6z M12 13c-2.4-.4-3.8-2.2-3.8-4.4 2.4 0 3.8 1.8 3.8 4.4zm0 0c2.4-.4 3.8-2.2 3.8-4.4-2.4 0-3.8 1.8-3.8 4.4z M12 18c-2.4-.4-3.8-2.2-3.8-4.4 2.4 0 3.8 1.8 3.8 4.4zm0 0c2.4-.4 3.8-2.2 3.8-4.4-2.4 0-3.8 1.8-3.8 4.4z' },
+  huevo: { es: 'Huevo', en: 'Egg', d: 'M12 3c-3.6 0-6.5 5.4-6.5 10a6.5 6.5 0 0 0 13 0c0-4.6-2.9-10-6.5-10z' },
+  lacteos: { es: 'Leche', en: 'Milk', d: 'M9.5 2.5h5 M10 2.5v3L7.5 9v12.5h9V9L14 5.5v-3 M7.5 13h9' },
+  pescado: { es: 'Pescado', en: 'Fish', d: 'M2.5 12c3-4.2 8.5-5.4 12.5-2.6L20.5 6v12L15 14.6C11 17.4 5.5 16.2 2.5 12z M7.5 11.2v.1' },
+  moluscos: { es: 'Moluscos', en: 'Molluscs', d: 'M3.5 15a8.5 8.5 0 0 1 17 0z M12 15V6.6 M8 15l1.6-8 M16 15l-1.6-8 M5 15l1.5 4h11l1.5-4' },
+  frutos: { es: 'Frutos secos', en: 'Nuts', d: 'M12 4c3.9 0 6.5 3 6.5 7 0 4.4-3 9-6.5 9s-6.5-4.6-6.5-9c0-4 2.6-7 6.5-7z M12 4v16 M8.5 9c1 .8 1 2.2 0 3s-1 2.2 0 3 M15.5 9c-1 .8-1 2.2 0 3s1 2.2 0 3' },
+  sulfitos: { es: 'Sulfitos', en: 'Sulphites', d: 'M7.5 3h9l-.8 6.2a3.7 3.7 0 0 1-7.4 0z M8 7h8 M12 13v7.5 M8.5 20.5h7' },
+  carne: { es: 'Carne', en: 'Meat', d: 'M15 3.5a5.5 5.5 0 0 1 3.9 9.4c-1.7 1.7-4 1.9-5.4 1.4l-3.3 3.3a2.1 2.1 0 1 1-2.8 2.8 2.1 2.1 0 1 1-2.8-2.8l3.3-3.3c-.5-1.4-.3-3.7 1.4-5.4A5.5 5.5 0 0 1 15 3.5z' },
+};
+interface Plato { es: string; en: string; des: string; den: string; precio: string; al: Alergeno[]; agotado?: boolean; casa?: boolean; foto?: string }
+interface Seccion { id: string; es: string; en: string; tono: string; platos: Plato[] }
+const CARTA: Seccion[] = [
+  { id: 'compartir', es: 'Para compartir', en: 'To share', tono: '#F3D9B8', platos: [
+    { es: 'Tortos de maíz con picadillo', en: 'Corn tortos with picadillo', des: 'Con huevo frito de corral.', den: 'With a free-range fried egg.', precio: '9,50', al: ['gluten', 'huevo', 'carne'], casa: true },
+    { es: 'Croquetas caseras de jamón', en: 'Homemade ham croquettes', des: 'Seis unidades.', den: 'Six pieces.', precio: '8,00', al: ['gluten', 'huevo', 'lacteos', 'carne'] },
+    { es: 'Tabla de quesos asturianos', en: 'Asturian cheese board', des: 'Cabrales, Afuega’l pitu y Gamonéu, con nueces.', den: 'Cabrales, Afuega’l pitu and Gamonéu, with walnuts.', precio: '14,00', al: ['lacteos', 'frutos'] },
+  ] },
+  { id: 'platos', es: 'Platos', en: 'Mains', tono: '#E9C9A8', platos: [
+    { es: 'Fabada asturiana', en: 'Asturian bean stew', des: 'Con su compango.', den: 'With chorizo, black pudding and pork.', precio: '14,50', al: ['carne'], casa: true },
+    { es: 'Cachopo de ternera', en: 'Cachopo (breaded veal)', des: 'Relleno de jamón y queso, con patatas.', den: 'Filled with ham and cheese, with chips.', precio: '22,00', al: ['gluten', 'huevo', 'lacteos', 'carne'] },
+    { es: 'Pixín a la sidra', en: 'Monkfish in cider sauce', des: 'Con patatinas y almejas.', den: 'With baby potatoes and clams.', precio: '19,00', al: ['pescado', 'moluscos', 'sulfitos'] },
+    { es: 'Pote asturiano', en: 'Asturian cabbage stew', des: 'Solo los jueves.', den: 'Thursdays only.', precio: '12,00', al: ['carne'], agotado: true },
+  ] },
+  { id: 'postres', es: 'Postres', en: 'Desserts', tono: '#F1E1B5', platos: [
+    { es: 'Arroz con leche requemado', en: 'Caramelised rice pudding', des: 'La receta de la güela.', den: 'Grandma’s recipe.', precio: '5,50', al: ['lacteos'], casa: true },
+    { es: 'Frixuelos con crema', en: 'Frixuelos with custard', des: 'Las filloas asturianas.', den: 'Thin Asturian crêpes.', precio: '5,50', al: ['gluten', 'huevo', 'lacteos'] },
+    { es: 'Casadielles', en: 'Casadielles', des: 'Rellenas de nuez y anís.', den: 'Pastries filled with walnut and anise.', precio: '5,00', al: ['gluten', 'frutos'] },
+  ] },
+  { id: 'bebidas', es: 'Bebidas', en: 'Drinks', tono: '#DCE6C8', platos: [
+    { es: 'Sidra natural', en: 'Natural cider', des: 'Botella.', den: 'Bottle.', precio: '4,50', al: ['sulfitos'] },
+    { es: 'Vino de la casa', en: 'House wine', des: 'Copa.', den: 'Glass.', precio: '3,00', al: ['sulfitos'] },
+    { es: 'Agua mineral', en: 'Still water', des: '50 cl.', den: '50 cl.', precio: '2,00', al: [] },
+  ] },
+];
+const UI = {
+  es: { sub: 'Sidrería tradicional', filtro: 'Ocultar platos con:', agotado: 'Agotado hoy', casa: 'De la casa', aviso: 'Precios con IVA incluido. Si tienes alguna alergia, díselo al camarero.', vacio: 'No hay platos de esta sección sin eso.', pie: 'Carta de demostración hecha por Xatu Labs', demo: 'Demostración · restaurante inventado', foto: 'Foto del plato' },
+  en: { sub: 'Cider house', filtro: 'Hide dishes with:', agotado: 'Sold out today', casa: 'House special', aviso: 'Prices include VAT. Please tell our staff about any allergy.', vacio: 'No dishes in this section without that.', pie: 'Demo menu made by Xatu Labs', demo: 'Demo · made-up restaurant', foto: 'Dish photo' },
+};
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Xatu · Carta de demostración</title>
+<meta name="description" content="Carta digital de demostración de Xatu Labs: un restaurante inventado para probar cómo funciona.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2B4A3B">
+</head>
+<body class="carta-cuerpo">
+<header class="carta-cabeza">
+  <div class="carta-logo" aria-hidden="true">CX</div>
+  <div>
+    <h1>Casa Xatu</h1>
+    <p data-ui="sub">{UI.es.sub}</p>
+  </div>
+  <div class="carta-idioma" role="group" aria-label="Idioma">
+    <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<nav class="carta-secciones" aria-label="Secciones de la carta">
+  {CARTA.map((s) => <a href={`#${s.id}`} data-es={s.es} data-en={s.en}>{s.es}</a>)}
+</nav>
+
+<div class="carta-filtro">
+  <p data-ui="filtro">{UI.es.filtro}</p>
+  <div class="carta-chips">
+    {Object.entries(ALERGENOS).map(([id, a]) => (
+      <button type="button" class="chip" data-alergeno={id} aria-pressed="false">
+        <svg class="al-icono" viewBox="0 0 24 24" aria-hidden="true"><path d={a.d} /></svg>
+        <span data-es={a.es} data-en={a.en}>{a.es}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<main class="carta-lista">
+  {CARTA.map((s) => (
+    <section id={s.id} aria-labelledby={`t-${s.id}`}>
+      <h2 id={`t-${s.id}`} data-es={s.es} data-en={s.en}>{s.es}</h2>
+      {s.platos.map((p) => (
+        <article class:list={['plato', { 'plato--agotado': p.agotado }]} data-al={p.al.join(' ')}>
+          {p.foto
+            ? <img class="plato-foto" src={p.foto} alt={p.es} width="160" height="160" loading="lazy">
+            : <div class="plato-foto plato-foto--hueco" style={`background:${s.tono}`} role="img" aria-label={UI.es.foto} data-ui-label="foto">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M12 9.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z M3 20V4 M21 20v-7c-2 0-3-2-3-5s1-4 3-4" /></svg>
+              </div>}
+          <div class="plato-texto">
+            <div class="plato-linea">
+              <h3 data-es={p.es} data-en={p.en}>{p.es}</h3>
+              <p class="plato-precio">{p.precio} €</p>
+            </div>
+            <p class="plato-des" data-es={p.des} data-en={p.den}>{p.des}</p>
+            <div class="plato-marcas">
+              {p.casa && <span class="marca-casa" data-ui="casa">{UI.es.casa}</span>}
+              {p.agotado && <span class="marca-agotado" data-ui="agotado">{UI.es.agotado}</span>}
+              {p.al.map((a) => (
+                <span class="alergeno" title={ALERGENOS[a].es} data-es-title={ALERGENOS[a].es} data-en-title={ALERGENOS[a].en}>
+                  <svg class="al-icono" viewBox="0 0 24 24" aria-hidden="true"><path d={ALERGENOS[a].d} /></svg>
+                  <span class="visualmente-oculto" data-es={ALERGENOS[a].es} data-en={ALERGENOS[a].en}>{ALERGENOS[a].es}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+      <p class="seccion-vacia" data-ui="vacio" hidden>{UI.es.vacio}</p>
+    </section>
+  ))}
+  <p class="carta-aviso" data-ui="aviso">{UI.es.aviso}</p>
+</main>
+<footer class="carta-pie">
+  <a href="/servicios/carta-digital/" target="_top" data-ui="pie">{UI.es.pie}</a>
+</footer>
+<p class="carta-demo" data-ui="demo">{UI.es.demo}</p>
+
+<script is:inline define:vars={{ UI }}>
+  const filtrados = new Set();
+  function idioma(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-' + l + ']').forEach((el) => { el.textContent = el.dataset[l]; });
+    document.querySelectorAll('[data-' + l + '-title]').forEach((el) => { el.title = el.getAttribute('data-' + l + '-title'); });
+    document.querySelectorAll('[data-ui]').forEach((el) => { el.textContent = UI[l][el.dataset.ui]; });
+    document.querySelectorAll('[data-ui-label]').forEach((el) => { el.setAttribute('aria-label', UI[l][el.dataset.uiLabel]); });
+    document.querySelectorAll('[data-idioma]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.idioma === l)));
+  }
+  function filtrar() {
+    document.querySelectorAll('.carta-lista section').forEach((sec) => {
+      let visibles = 0;
+      sec.querySelectorAll('.plato').forEach((p) => {
+        const tiene = (p.dataset.al || '').split(' ').some((a) => filtrados.has(a));
+        p.hidden = tiene;
+        if (!tiene) visibles++;
+      });
+      sec.querySelector('.seccion-vacia').hidden = visibles > 0;
+    });
+  }
+  document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => idioma(b.dataset.idioma)));
+  document.querySelectorAll('[data-alergeno]').forEach((b) => b.addEventListener('click', () => {
+    const a = b.dataset.alergeno;
+    if (filtrados.has(a)) filtrados.delete(a); else filtrados.add(a);
+    b.setAttribute('aria-pressed', String(filtrados.has(a)));
+    filtrar();
+  }));
+</script>
+
+<style is:global>
+  :root:has(.carta-cuerpo){scrollbar-width:none}
+  .carta-cuerpo{--verde:#2B4A3B;--verde-2:#E6EEE8;--crema:#FBF8F1;background:var(--crema);font-size:.98rem;display:block;min-height:0}
+  .carta-demo{position:sticky;bottom:.6rem;margin:0 auto;width:max-content;max-width:90%;background:var(--naranja);color:var(--tinta);text-align:center;font-size:.74rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;border:1.5px solid var(--tinta);z-index:3}
+  .carta-pie{padding-bottom:.6rem!important}
+  .carta-cabeza{display:flex;align-items:center;gap:.6rem;padding:.7rem .9rem .9rem;background:var(--verde);color:var(--crema)}
+  .carta-cabeza h1{font-size:1.35rem;margin:0;color:var(--crema);white-space:nowrap}
+  .carta-cabeza p{margin:0;font-size:.85rem;color:#CFE0D4}
+  .carta-logo{width:2.6rem;height:2.6rem;border-radius:999px;background:var(--crema);color:var(--verde);display:grid;place-items:center;font-family:var(--titulos);font-weight:800;flex:none}
+  .carta-idioma{margin-left:auto;display:flex;background:#1F382C;border-radius:999px;padding:.2rem}
+  .carta-idioma button{border:0;background:transparent;color:#CFE0D4;font:600 .8rem var(--texto);padding:.35rem .6rem;border-radius:999px;cursor:pointer}
+  .carta-idioma button[aria-pressed="true"]{background:var(--crema);color:var(--verde)}
+  .carta-secciones{position:sticky;top:0;z-index:2;display:flex;gap:.4rem;overflow-x:auto;padding:.65rem 1rem;background:var(--crema);border-bottom:1px solid #E5DFD0;scrollbar-width:none}
+  .carta-secciones a{flex:none;text-decoration:none;color:var(--verde);background:var(--verde-2);font-weight:600;font-size:.85rem;padding:.35rem .8rem;border-radius:999px}
+  .carta-filtro{padding:.9rem 1rem .25rem}
+  .carta-filtro p{margin:0 0 .45rem;font-size:.82rem;color:var(--gris)}
+  .carta-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+  .chip{display:inline-flex;align-items:center;gap:.3rem;border:1px solid #CFC7B4;background:var(--blanco);color:var(--tinta);font:600 .76rem var(--texto);padding:.25rem .55rem .25rem .4rem;border-radius:999px;cursor:pointer}
+  .chip .al-icono{width:1rem;height:1rem}
+  .chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:var(--blanco)}
+  .chip[aria-pressed="true"] span{text-decoration:line-through}
+  .al-icono{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .carta-lista{padding:0 1rem 1rem}
+  .carta-lista section{scroll-margin-top:3.5rem}
+  .carta-lista h2{font-size:1.25rem;margin:1.4rem 0 .4rem;color:var(--verde)}
+  .plato{display:flex;gap:.75rem;padding:.8rem 0;border-bottom:1px dashed #DDD5C3}
+  .plato[hidden]{display:none}
+  .plato-foto{width:4.6rem;height:4.6rem;border-radius:.7rem;flex:none;object-fit:cover}
+  .plato-foto--hueco{display:grid;place-items:center;color:rgb(43 74 59 / .55)}
+  .plato-foto--hueco svg{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+  .plato-texto{flex:1;min-width:0}
+  .plato-linea{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+  .plato h3{font-size:1rem;margin:0 0 .15rem;font-family:var(--texto);font-weight:600;letter-spacing:0;line-height:1.25}
+  .plato-des{margin:0 0 .35rem;color:var(--gris);font-size:.85rem;line-height:1.4}
+  .plato-marcas{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+  .alergeno{display:inline-grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:999px;background:#EFE7D6;color:#4A4A55}
+  .alergeno .al-icono{width:1rem;height:1rem}
+  .marca-casa,.marca-agotado{font-size:.7rem;font-weight:600;padding:.1rem .45rem;border-radius:999px}
+  .marca-casa{background:var(--verde-2);color:var(--verde)}
+  .marca-agotado{background:var(--tinta);color:var(--blanco)}
+  .plato--agotado h3,.plato--agotado .plato-precio{color:#6B6B75;text-decoration:line-through}
+  .plato--agotado .plato-foto{filter:grayscale(1);opacity:.6}
+  .plato-precio{margin:0;font-weight:600;white-space:nowrap;color:var(--verde)}
+  .seccion-vacia{color:var(--gris);font-size:.88rem;font-style:italic}
+  .carta-aviso{font-size:.8rem;color:var(--gris);margin-top:1.25rem}
+  .carta-pie{text-align:center;padding:1rem 1rem 1.5rem;font-size:.82rem}
+  .carta-pie a{color:var(--verde);font-weight:600}
+</style>
+</body>
+</html>

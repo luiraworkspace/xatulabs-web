@@ -1,0 +1,31 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+---
+<PaginaServicio
+  slug="tiendas-online"
+  titulo="Vende también cuando la tienda está cerrada"
+  entradilla="Tu catálogo en internet, con pago seguro y envío a casa o recogida en tienda. Hecha para que tú la lleves sin complicarte: subir un producto o cambiar un precio es cuestión de un minuto."
+  descripcion="Tiendas online para comercios de Asturias: catálogo, pago seguro, envío o recogida en tienda, y gestión sencilla de productos y pedidos."
+  incluye={[
+    'Tienda con tu imagen, pensada primero para el móvil.',
+    'Catálogo con fotos, variantes (tallas, colores) y existencias.',
+    'Pago seguro con tarjeta mediante una pasarela de pago.',
+    'Envío a domicilio, recogida en tienda o las dos cosas.',
+    'Panel sencillo para añadir productos, cambiar precios y ver pedidos.',
+    'Textos legales de la tienda: condiciones de venta, devoluciones y privacidad.',
+    'Una sesión para enseñarte a llevarla.',
+  ]}
+  preguntas={[
+    { p: '¿Puedo llevar yo la tienda?', r: 'Sí, esa es la idea. Te dejamos un panel sencillo y te enseñamos a usarlo. Si algo se complica, nos escribes.' },
+    { p: '¿Cómo cobro?', r: 'Con una pasarela de pago que cobra con tarjeta y te ingresa el dinero en tu cuenta. Te ayudamos a darla de alta.' },
+    { p: '¿Sirve si vendo poco por internet?', r: 'Sí. Muchos clientes miran en la web y luego van a la tienda, o reservan para recoger. Te lo contamos sin inflar expectativas.' },
+  ]}
+>
+  <div slot="visual" class="maqueta" role="img" aria-label="Maqueta de una tienda online con productos">
+    <div class="maqueta-barra"><i></i><i></i><i></i><span>tutienda.es</span></div>
+    <div class="maqueta-cuerpo">
+      <div class="maqueta-heroe"><b>Nueva temporada</b>Envío a toda España o recógelo en la tienda.<br><em>Ver catálogo</em></div>
+      <div class="maqueta-rejilla"><div>Bolso<s>39 €</s></div><div>Pañuelo<s>18 €</s></div><div>Cartera<s>25 €</s></div></div>
+    </div>
+  </div>
+</PaginaServicio>

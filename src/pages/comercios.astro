@@ -1,0 +1,65 @@
+---
+import XatuAsoma from '../components/XatuAsoma.astro';
+import Base from '../layouts/Base.astro';
+import TarjetaServicio from '../components/TarjetaServicio.astro';
+import Faq from '../components/Faq.astro';
+import Llamada from '../components/Llamada.astro';
+import Precio from '../components/Precio.astro';
+import Icono from '../components/Icono.astro';
+import { servicio } from '../datos/servicios';
+import { correoCon } from '../datos/sitio';
+const lista = ['paginas-web', 'tiendas-online', 'ficha-de-google', 'seo-y-geo', 'totem-resenas'].map(servicio);
+const preguntas = [
+  { p: '¿Por dónde empiezo si no tengo nada?', r: 'Por la ficha de Google: es gratis tenerla, es lo primero que ve la gente y se nota enseguida. Después, la web.' },
+  { p: '¿Necesito tienda online?', r: 'Solo si tiene sentido vender lo tuyo por internet. Si no, una buena web con el catálogo y la opción de reservar suele bastar.' },
+];
+const esquema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }];
+---
+<Base titulo="Para tiendas y negocios de barrio" descripcion="Web, tienda online, ficha de Google, SEO y GEO y tótem de reseñas para tiendas y negocios de Asturias." esquema={esquema}>
+  <section class="heroe">
+    <div class="envoltura heroe-rejilla">
+      <div>
+        <p class="etiqueta">pa tiendas y negocios de barrio</p>
+        <h1>Que te encuentren antes que a la gran superficie</h1>
+        <p class="entradilla">Cuando alguien busca en el móvil lo que vendes, tienes que salir tú, con buenas reseñas y la opción de comprar o reservar. Lo montamos con tu imagen y lo dejamos funcionando.</p>
+        <p class="heroe-botones">
+          <a class="boton" href={correoCon('Información: comercio')}>Pedir información</a>
+          <a class="enlace-flecha" href="#servicios">Qué podemos hacer <Icono nombre="flecha" clase="icono icono--peque" /></a>
+        </p>
+      </div>
+      <div class="heroe-visual">
+        <div class="maqueta" role="img" aria-label="Maqueta de una búsqueda en la que tu tienda sale la primera">
+          <div class="maqueta-cuerpo">
+            <p class="busqueda"><Icono nombre="lupa" /> zapatería cerca de mí</p>
+            <div class="resultado resultado--tuyo"><b>Tu zapatería · 4,9 ★</b><p>Abierto · Recogida en tienda · Envío a casa</p></div>
+            <div class="resultado"><b>Centro comercial</b><p>…</p></div>
+            <div class="resultado"><b>Tienda online grande</b><p>…</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" id="servicios" aria-labelledby="titulo-servicios">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-servicios">Lo que podemos hacer por tu tienda</h2>
+        <p class="entradilla">Elige las piezas que necesites; te recomendamos por dónde empezar.</p>
+      </div>
+      <div class="tarjetas asoma-ancla"><XatuAsoma estilo="left:10%;bottom:100%" />{lista.map((s) => <TarjetaServicio s={s} />)}</div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-precio-comercio">
+    <div class="envoltura incluye-rejilla">
+      <div>
+        <h2 id="titulo-precio-comercio">Cuánto cuesta</h2>
+        <p class="entradilla">Cada servicio tiene su precio a la vista en su página. Si juntas varios, te hacemos una propuesta por escrito con el total.</p>
+      </div>
+      <Precio cobro="por-definir" nota="Precio del paquete para comercios." />
+    </div>
+  </section>
+
+  <Faq preguntas={preguntas} />
+  <Llamada nota="¿hablamos?" titulo="Cuéntanos qué vendes" asunto="Información: comercio" />
+</Base>

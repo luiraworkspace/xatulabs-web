@@ -1,0 +1,24 @@
+---
+// Franja final de contacto.
+import { SITIO, correoCon } from '../datos/sitio';
+interface Props { titulo?: string; texto?: string; asunto?: string; nota?: string }
+const {
+  nota = '¿Hablamos?',
+  titulo = 'Cuéntanos qué negocio tienes',
+  texto = 'Con dos líneas sobre tu negocio nos basta para decirte por dónde empezaríamos y cuánto costaría.',
+  asunto = 'Quiero información',
+} = Astro.props;
+---
+<section class="llamada" aria-labelledby="titulo-llamada">
+  <div class="envoltura">
+    <div>
+      <p class="nota">{nota}</p>
+      <h2 id="titulo-llamada">{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <p class="llamada-botones">
+      <a class="boton boton--tinta" href={correoCon(asunto)}>{SITIO.correo}</a>
+      <a class="enlace-claro" href="/contacto/">Otras formas</a>
+    </p>
+  </div>
+</section>

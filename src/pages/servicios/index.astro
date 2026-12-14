@@ -1,0 +1,30 @@
+---
+import XatuAsoma from '../../components/XatuAsoma.astro';
+import Base from '../../layouts/Base.astro';
+import TarjetaServicio from '../../components/TarjetaServicio.astro';
+import Llamada from '../../components/Llamada.astro';
+import { SERVICIOS, OBJETIVOS } from '../../datos/servicios';
+const grupos = (['encontrar', 'elegir', 'recomendar', 'a-medida'] as const).map((o) => ({ o, ...OBJETIVOS[o], lista: SERVICIOS.filter((s) => s.objetivo === o) }));
+---
+<Base titulo="Servicios" descripcion="Todos los servicios de Xatu Labs: páginas web, SEO y GEO, ficha de Google, carta digital QR y NFC, tiendas online, tótems de reseñas y apps.">
+  <section class="heroe">
+    <div class="envoltura">
+      <p class="etiqueta">todo lo que hacemos</p>
+      <h1>Todo lo que hacemos, ordenado por lo que consigues</h1>
+      <p class="entradilla">¿No sabes por dónde empezar? Mira las soluciones para <a href="/hosteleria/">hostelería</a> o para <a href="/comercios/">comercios</a>, que ya vienen combinadas.</p>
+    </div>
+  </section>
+  {grupos.map((g, i) => (
+    <section class:list={['seccion', 'asoma-ancla', { 'seccion--papel2': i % 2 === 0 }]} aria-labelledby={`g-${g.o}`}>
+      {i === 1 && <XatuAsoma lado="izquierda" estilo="top:3rem" />}
+      <div class="envoltura">
+        <div class="seccion-cabeza">
+          <h2 id={`g-${g.o}`}>{g.titulo}</h2>
+          <p class="entradilla">{g.texto}</p>
+        </div>
+        <div class="tarjetas">{g.lista.map((s) => <TarjetaServicio s={s} />)}</div>
+      </div>
+    </section>
+  ))}
+  <Llamada />
+</Base>

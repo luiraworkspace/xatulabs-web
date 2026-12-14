@@ -1,11 +1,14 @@
 """Comprueba la web antes de publicarla. Solo biblioteca estándar.
 
-Uso:  python scripts/comprobar.py            (comprobaciones normales)
+Uso:  npm run build y después
+      python scripts/comprobar.py            (comprobaciones normales; los TODO salen como aviso)
+      python scripts/comprobar.py --publicar (además, cualquier TODO que quede en la web es un fallo)
       python scripts/comprobar.py --controles (además, demuestra que cada comprobación sabe fallar)
 
-Sirve la carpeta con un servidor que imita a GitHub Pages (/ruta/ -> ruta/index.html, 404.html para lo que no
+Revisa la web compilada (dist/). La sirve con un servidor que imita a GitHub Pages (/ruta/ -> ruta/index.html, 404.html para lo que no
 existe) y revisa: rutas, páginas de borrador fuera de la portada y del sitemap, recursos de terceros, peso por
-página, contraste de la paleta, HTML bien formado, enlaces internos y palabras de uso interno.
+página, contraste de la paleta, HTML bien formado, enlaces internos, redirecciones, sitemap y palabras de uso interno
+(en dist/ y en los ficheros versionados del repo).
 """
 from __future__ import annotations
 
@@ -23,23 +26,39 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+DIST = RAIZ / 'dist'
 
-PUBLICAS = ['/', '/aviso-legal/', '/privacidad/', '/bulo/']
-BORRADORES = ['/bulo/privacidad/']
+PUBLICAS = ['/', '/hosteleria/', '/comercios/', '/servicios/', '/servicios/carta-digital/', '/servicios/totem-resenas/',
+            '/servicios/paginas-web/', '/servicios/tiendas-online/', '/servicios/seo-y-geo/',
+            '/servicios/ficha-de-google/', '/servicios/apps-y-juegos/', '/productos/', '/productos/apuntaxi/',
+            '/productos/bulo/', '/sobre-nosotros/', '/contacto/', '/aviso-legal/', '/privacidad/']
+# Borradores: noindex, fuera del sitemap y sin enlace desde las páginas públicas.
+BORRADORES = ['/productos/bulo/privacidad/']
+# Demos: noindex y fuera del sitemap, pero sí enlazadas desde las páginas públicas.
+DEMOS = ['/demo/carta/']
+# Direcciones viejas que tienen que seguir llevando a su sitio nuevo.
+REDIRECCIONES = {'/bulo/': '/productos/bulo/', '/bulo/privacidad/': '/productos/bulo/privacidad/'}
 PESO_MAX = 300 * 1024
 # Salidas permitidas: correo y webs de referencia citadas en los textos legales.
 DOMINIOS_FUERA = ('docs.github.com', 'developers.google.com', 'policies.google.com', 'www.aepd.es', 'play.google.com',
                   'luiraworkspace.github.io')
-# Parejas texto/fondo de la paleta (estilo.css) y su mínimo WCAG: 4,5 texto normal, 3 texto grande.
-PALETA = {'papel': '#F7F2E8', 'papel2': '#EFE7D6', 'tinta': '#1A1A22', 'gris': '#5B5B66', 'rojo': '#C8243B',
-          'rojo_hover': '#A91D32', 'maiz': '#F2C230', 'blanco': '#FFFFFF', 'claro': '#D9D4CA',
-          'pendiente': '#FBE3A0'}
-PAREJAS = [('tinta', 'papel', 4.5), ('gris', 'papel', 4.5), ('rojo', 'papel', 4.5), ('tinta', 'papel2', 4.5),
-           ('gris', 'papel2', 4.5), ('rojo', 'papel2', 4.5), ('blanco', 'rojo', 4.5), ('blanco', 'rojo_hover', 4.5),
-           ('papel', 'tinta', 4.5), ('claro', 'tinta', 4.5), ('tinta', 'maiz', 4.5), ('tinta', 'pendiente', 4.5), ('gris', 'blanco', 4.5), ('rojo', 'blanco', 4.5),
-           ('maiz', 'tinta', 3.0)]
+PALETA = {'papel': '#F7F2E8', 'papel2': '#EFE7D6', 'tinta': '#1A1A22', 'gris': '#5B5B66', 'blanco': '#FFFFFF',
+          'claro': '#D9D4CA', 'naranja': '#FF5B1F', 'naranja_hover': '#FF7A45', 'naranja_texto': '#B83A0B',
+          'pendiente': '#FFE08A', 'chip_oscuro': '#2C2C36', 'enlace_maqueta': '#1A4FB0', 'resaltado': '#FFE9DC',
+          'estrellas': '#8A6400', 'carta_verde': '#2B4A3B', 'carta_verde2': '#E6EEE8', 'carta_crema': '#FBF8F1',
+          'carta_sub': '#CFE0D4', 'carta_tachado': '#6B6B75', 'carta_chip': '#4A4A55'}
+# Parejas texto/fondo y su mínimo WCAG: 4,5 texto normal, 3 texto grande.
+PAREJAS = [('tinta', 'papel', 4.5), ('gris', 'papel', 4.5), ('naranja_texto', 'papel', 4.5), ('tinta', 'papel2', 4.5),
+           ('gris', 'papel2', 4.5), ('naranja_texto', 'papel2', 4.5), ('naranja_texto', 'blanco', 4.5),
+           ('gris', 'blanco', 4.5), ('tinta', 'naranja', 4.5), ('tinta', 'naranja_hover', 4.5),
+           ('naranja', 'tinta', 4.5), ('papel', 'tinta', 4.5), ('claro', 'tinta', 4.5), ('papel', 'chip_oscuro', 4.5),
+           ('naranja', 'chip_oscuro', 3.0), ('tinta', 'pendiente', 4.5), ('enlace_maqueta', 'blanco', 4.5),
+           ('enlace_maqueta', 'resaltado', 4.5), ('gris', 'resaltado', 4.5), ('estrellas', 'blanco', 4.5),
+           ('carta_sub', 'carta_verde', 4.5), ('carta_verde', 'carta_verde2', 4.5), ('gris', 'carta_crema', 4.5),
+           ('carta_tachado', 'carta_crema', 4.5), ('carta_chip', 'papel2', 4.5), ('carta_verde', 'carta_crema', 4.5),
+           ('blanco', 'tinta', 4.5)]
 # Palabras que delatan notas internas, guardadas como huella (sha256, 16 cifras) para no publicarlas aquí. El apellido
-# del titular salió de la lista el 13-dic-2026: va en el aviso legal, como en la web de Luira.
+# del titular salió de la lista el 13-dic-2026: va en el aviso legal.
 INTERNAS = {'124fbb258a375b70', '1883b2cdb4a47a93', '3928d2fb50c11791', '693b286515bd1dd0', '7186b6e1e1384449', 'b79ef71a20c7d5e1', 'c857d09db23e6822'}
 VACIOS = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
@@ -165,7 +184,7 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
     try:
         paginas: dict[str, str] = {}
         # 1. rutas
-        for ruta in PUBLICAS + BORRADORES:
+        for ruta in PUBLICAS + BORRADORES + DEMOS:
             cod, cuerpo = pedir(base + ruta)
             if cod != 200:
                 fallos.append(f'[rutas] {ruta} da {cod}')
@@ -174,12 +193,23 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
         cod, cuerpo = pedir(base + '/no-existe-esto/')
         if cod != 404 or b'Aqu\xc3\xad no hay nada' not in cuerpo:
             fallos.append(f'[rutas] una ruta inventada da {cod} sin la 404 propia')
-        for fijo in ('/robots.txt', '/sitemap.xml', '/assets/favicon.svg', '/assets/og.png', '/assets/icono-180.png'):
+        for fijo in ('/robots.txt', '/sitemap.xml', '/llms.txt', '/CNAME', '/assets/favicon.svg', '/assets/og.png',
+                     '/assets/icono-180.png'):
             if pedir(base + fijo)[0] != 200:
                 fallos.append(f'[rutas] falta {fijo}')
+        for vieja, nueva in REDIRECCIONES.items():
+            cod, cuerpo = pedir(base + vieja)
+            if cod != 200 or f'url={nueva}"'.encode() not in cuerpo:
+                fallos.append(f'[redireccion] {vieja} no lleva a {nueva}')
 
         # 2. borradores: fuera de la portada, con noindex, fuera del sitemap
         sitemap = (carpeta / 'sitemap.xml').read_text(encoding='utf-8') if (carpeta / 'sitemap.xml').exists() else ''
+        en_sitemap = set(re.findall(r'<loc>https://xatulabs\.es(/[^<]*)</loc>', sitemap))
+        if en_sitemap != set(PUBLICAS):
+            fallos.append(f'[sitemap] sobran {sorted(en_sitemap - set(PUBLICAS))}, faltan {sorted(set(PUBLICAS) - en_sitemap)}')
+        for ruta in DEMOS:
+            if 'noindex' not in analizar(paginas.get(ruta, '')).meta.get('robots', ''):
+                fallos.append(f'[borrador] {ruta} es una demo y no lleva noindex')
         for ruta in BORRADORES:
             for publica in PUBLICAS:
                 if re.search(r'href="' + re.escape(ruta), paginas.get(publica, '')):
@@ -193,7 +223,7 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
             if 'noindex' in analizar(paginas.get(ruta, '')).meta.get('robots', ''):
                 fallos.append(f'[borrador] {ruta} es pública y lleva noindex')
 
-        rutas_todas = PUBLICAS + BORRADORES
+        rutas_todas = PUBLICAS + BORRADORES + DEMOS
         for ruta in rutas_todas:
             html = paginas.get(ruta)
             if html is None:
@@ -208,6 +238,8 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
                 fallos.append(f'[html] {ruta}: sin <title>')
             if not a.meta.get('description'):
                 fallos.append(f'[html] {ruta}: sin meta description')
+            if 'TODO' in re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.S):
+                fallos.append(f'[todo] {ruta}: quedan {html.count("TODO")} TODO')
             if a.img_sin_alt:
                 fallos.append(f'[html] {ruta}: {a.img_sin_alt} imágenes sin alt')
             # 3, 4 y 8. referencias: terceros, peso y enlaces rotos
@@ -249,7 +281,17 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
             if c < minimo:
                 fallos.append(f'[contraste] {t} sobre {f}: {c:.2f} < {minimo}')
 
-        # 11. nada interno en lo versionado (o, si no es un repo, en la carpeta)
+        # 11. nada interno en lo publicado ni en lo versionado
+        fallos += internas(carpeta)
+    finally:
+        srv.shutdown()
+    return fallos
+
+
+def internas(carpeta: Path) -> list[str]:
+    """Palabras de uso interno en los ficheros versionados de la carpeta (o en todos, si no es un repo)."""
+    fallos: list[str] = []
+    if True:
         try:
             ficheros = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=carpeta,
                                       capture_output=True, text=True, check=True).stdout.split()
@@ -259,14 +301,12 @@ def comprobar(carpeta: Path, paleta=PALETA, parejas=PAREJAS) -> list[str]:
             ficheros = [str(p.relative_to(carpeta)).replace('\\', '/') for p in carpeta.rglob('*') if p.is_file()
                         and '.git' not in p.parts]
         for nombre in ficheros:
-            if nombre.endswith(('.woff2', '.png', '.pyc')):
+            if nombre.endswith(('.woff2', '.png', '.webp', '.pyc')) or nombre == 'package-lock.json':
                 continue
             texto = (carpeta / nombre).read_text(encoding='utf-8', errors='replace').lower()
             for palabra in sorted(set(re.findall(r'\w+', texto))):
                 if hashlib.sha256(palabra.encode()).hexdigest()[:16] in INTERNAS:
                     fallos.append(f'[interno] {nombre} contiene «{palabra}»')
-    finally:
-        srv.shutdown()
     return fallos
 
 
@@ -275,7 +315,14 @@ def controles() -> int:
     casos = [
         ('borrar una página', '[rutas]', lambda d: (d / 'privacidad' / 'index.html').unlink()),
         ('enlazar el borrador desde una página pública', '[borrador]',
-         lambda d: _sustituir(d / 'bulo' / 'index.html', '</main>', '<a href="/bulo/privacidad/">x</a></main>')),
+         lambda d: _sustituir(d / 'productos' / 'bulo' / 'index.html', '</main>',
+                              '<a href="/productos/bulo/privacidad/">x</a></main>')),
+        ('quitar el noindex de la demo', '[borrador]',
+         lambda d: _sustituir(d / 'demo' / 'carta' / 'index.html', 'noindex, nofollow', 'index')),
+        ('romper una redirección', '[redireccion]', lambda d: (d / 'bulo' / 'index.html').unlink()),
+        ('una página pública fuera del sitemap', '[sitemap]',
+         lambda d: _sustituir(d / 'sitemap.xml', '<url><loc>https://xatulabs.es/contacto/</loc></url>', '')),
+        ('un TODO en una página', '[todo]', lambda d: _sustituir(d / 'contacto' / 'index.html', '</main>', '<p>TODO</p></main>')),
         ('cargar Google Fonts', '[terceros]',
          lambda d: _sustituir(d / 'index.html', '</head>',
                               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter"></head>')),
@@ -291,13 +338,13 @@ def controles() -> int:
     for nombre, etiqueta, estropear in casos:
         with tempfile.TemporaryDirectory() as tmp:
             copia = Path(tmp) / 'web'
-            shutil.copytree(RAIZ, copia, ignore=shutil.ignore_patterns('.git'))
+            shutil.copytree(DIST, copia)
             estropear(copia)
             salta = any(f.startswith(etiqueta) for f in comprobar(copia))
         print(f'  control «{nombre}»: {"salta" if salta else "NO SALTA"}')
         malos += not salta
     gris = dict(PALETA, gris='#B0B0B0')
-    salta = any(f.startswith('[contraste]') for f in comprobar(RAIZ, paleta=gris))
+    salta = any(f.startswith('[contraste]') for f in comprobar(DIST, paleta=gris))
     print(f'  control «gris claro sobre papel»: {"salta" if salta else "NO SALTA"}')
     malos += not salta
     return malos
@@ -311,10 +358,17 @@ def _sustituir(f: Path, a: str, b: str):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    fallos = comprobar(RAIZ)
+    if not (DIST / 'index.html').exists():
+        sys.exit('No hay dist/: ejecuta antes «npm run build».')
+    publicar = '--publicar' in sys.argv
+    todos = comprobar(DIST) + internas(RAIZ)
+    avisos = [f for f in todos if f.startswith('[todo]') and not publicar]
+    fallos = [f for f in todos if f not in avisos]
+    for f in avisos:
+        print('AVISO', f)
     for f in fallos:
         print('FALLO', f)
-    print(f'{len(fallos)} fallos')
+    print(f'{len(fallos)} fallos, {len(avisos)} avisos (los TODO son fallo con --publicar)')
     malos = 0
     if '--controles' in sys.argv:
         print('Controles negativos:')

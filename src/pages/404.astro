@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import XatuAsoma from '../components/XatuAsoma.astro';
+---
+<Base titulo="Página no encontrada" descripcion="Esta página no existe." noindex claseMain="documento">
+  <div class="envoltura">
+    <h1>Aquí no hay nada</h1>
+    <p class="entradilla">La página que buscas no existe o ha cambiado de sitio. El xatu tampoco la encuentra.</p>
+    <p><a class="boton" href="/">Volver al inicio</a></p>
+    <div class="asoma-ancla" style="height:6rem;border-bottom:var(--borde);margin-top:2rem">
+      <XatuAsoma estilo="left:2rem;bottom:0;width:9rem;height:5.6rem" />
+    </div>
+  </div>
+</Base>

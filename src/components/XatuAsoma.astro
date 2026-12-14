@@ -1,0 +1,10 @@
+---
+// El xatu asomándose por detrás de un borde (de una tarjeta, de una sección o de la pantalla) y vigilando el cursor.
+// Va dentro de un contenedor con position:relative (.asoma-ancla); «estilo» lo coloca. Si el cursor se le acerca
+// mucho, se esconde y vuelve a salir. Todo en src/scripts/xatu.ts.
+import Xatu from './Xatu.astro';
+interface Props { lado?: 'abajo' | 'izquierda' | 'derecha'; estilo?: string }
+const { lado = 'abajo', estilo } = Astro.props;
+const giro = { abajo: 0, izquierda: 90, derecha: -90 }[lado];
+---
+<div class={`asoma asoma--${lado}`} style={estilo} data-xatu data-giro={giro} aria-hidden="true"><Xatu /></div>

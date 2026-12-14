@@ -1,0 +1,33 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+import Icono from '../../components/Icono.astro';
+---
+<PaginaServicio
+  slug="ficha-de-google"
+  titulo="Tu negocio en Google Maps, completo y al día"
+  entradilla="Cuando alguien busca «cerca de mí», lo primero que ve son las fichas de Google: fotos, horario, reseñas y el botón de cómo llegar. Una ficha completa y cuidada es la forma más barata de conseguir clientes."
+  descripcion="Creación y optimización de la ficha de Google (Perfil de Empresa) para negocios de Asturias: verificación, fotos, horarios, categorías y respuesta a reseñas."
+  incluye={[
+    'Alta de la ficha o recuperación de la que ya existe.',
+    'Acompañamiento en la verificación que pide Google.',
+    'Categorías, descripción, servicios, horarios y festivos bien puestos.',
+    'Fotos que dan ganas de ir.',
+    'Enlace a tu web, a tu carta y a tus reservas.',
+    'Te enseñamos a responder reseñas, también las malas.',
+  ]}
+  preguntas={[
+    { p: '¿La ficha de Google cuesta dinero?', r: 'No: la ficha es gratis. Lo que te ofrecemos es el trabajo de dejarla completa, verificada y cuidada.' },
+    { p: '¿Cuánto tarda la verificación?', r: 'La decide Google: a veces es inmediata y otras pide un vídeo del local o una carta. Te acompañamos en el proceso.' },
+    { p: '¿Ya tengo ficha pero no sé quién la gestiona?', r: 'Pasa a menudo. Te ayudamos a reclamarla para que quede a tu nombre.' },
+  ]}
+>
+  <div slot="visual" class="maqueta" role="img" aria-label="Maqueta de una ficha de Google Maps con estrellas, horario y botones">
+    <div class="ficha-mapa"><Icono nombre="mapa" /></div>
+    <div class="maqueta-cuerpo ficha-datos">
+      <b>Tu negocio</b>
+      <span class="estrellas">4,8 ★★★★★</span> · Restaurante
+      <ul><li>Abierto · Cierra a las 23:30</li><li>Calle Mayor, Oviedo</li></ul>
+      <div class="ficha-botones"><span>Cómo llegar</span><span>Llamar</span><span>Carta</span><span>Web</span></div>
+    </div>
+  </div>
+</PaginaServicio>

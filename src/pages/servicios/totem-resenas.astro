@@ -1,0 +1,80 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+import Icono from '../../components/Icono.astro';
+import Qr from '../../components/Qr.astro';
+import XatuAsoma from '../../components/XatuAsoma.astro';
+import { SITIO } from '../../datos/sitio';
+---
+<PaginaServicio
+  slug="totem-resenas"
+  titulo="Más reseñas en Google, en el momento justo"
+  entradilla="Una peana de madera con una placa de metacrilato hecha con el logo de tu negocio, para la barra o la mesa. Lleva NFC y QR: el cliente contento acerca el móvil y le sale directamente la ventana para dejarte una reseña en Google."
+  descripcion="Tótem de reseñas personalizado, de madera y metacrilato con el logo de tu negocio, con NFC y QR que llevan al cliente directo a dejar una reseña en Google. Pago único, sin cuotas."
+  incluye={[
+    'Hecho para tu negocio: base de madera y placa de metacrilato con tu logo y tus colores. No hay dos iguales.',
+    'Chip NFC y código QR configurados con el enlace a las reseñas de tu ficha de Google.',
+    'Comprobado con varios móviles antes de entregártelo.',
+    'Pago único: el tótem es tuyo y no tiene cuotas.',
+  ]}
+  importe="79 €"
+  notaPrecio="El diseño y la configuración van incluidos. Cada tótem más, para otras mesas o para otro local: desde 49 € + IVA."
+  preguntas={[
+    { p: '¿Cómo es el tótem?', r: 'Una peana de madera con una placa de metacrilato encajada, que lleva el logo de tu negocio, el QR y el chip NFC. Se diseña y se fabrica para cada local: nada de soportes genéricos.' },
+    { p: '¿Funciona con todos los móviles?', r: 'Con NFC funciona en casi todos los móviles actuales, Android e iPhone. Para los que no lo tienen activado, el QR hace lo mismo.' },
+    { p: '¿Hay que pagar algo cada mes?', r: 'No. Es un pago único, desde 79 € + IVA el primero y desde 49 € los siguientes: el tótem es tuyo.' },
+    { p: '¿Y si no tengo ficha de Google?', r: 'Te la creamos y la dejamos lista. Lo tienes en el servicio de ficha de Google.' },
+    { p: '¿Es legal pedir reseñas así?', r: 'Sí, pedir reseñas a tus clientes está permitido. Lo que no se puede es pagar por ellas, ofrecer algo a cambio o publicarlas falsas, y el tótem no hace nada de eso: solo pone fácil que el cliente opine.' },
+  ]}
+>
+  <Fragment slot="visual">
+    <div class="totem" role="img" aria-label="Ilustración de un tótem de reseñas de madera y metacrilato con el logo de un restaurante, NFC y QR, al que se acerca un móvil">
+      <div class="totem-placa">
+        <div class="totem-logo" aria-hidden="true">CX</div>
+        <p class="marca-negocio">Casa Xatu</p>
+        <p class="totem-estrellas" aria-hidden="true">★★★★★</p>
+        <p class="totem-texto">¿Te ha gustado? Cuéntalo en Google</p>
+        <div class="totem-nfc"><Icono nombre="nfc" /></div>
+        <Qr url={`${SITIO.url}/servicios/totem-resenas/`} etiqueta="Código QR de ejemplo" />
+        <p class="totem-pie">Acerca el móvil o escanea</p>
+      </div>
+      <div class="totem-base"></div>
+      <div class="totem-movil" aria-hidden="true"><Icono nombre="estrella" /></div>
+    </div>
+  </Fragment>
+
+  <section class="seccion" aria-labelledby="titulo-como">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-como">Cómo funciona</h2>
+        <p class="entradilla">La mayoría de clientes contentos no deja reseña porque le da pereza buscarte. El tótem quita esa pereza.</p>
+      </div>
+      <ol class="pasos pasos--3">
+        <li><h3>Acerca el móvil</h3><p>O escanea el QR. Al pagar, en la mesa o en el mostrador.</p></li>
+        <li><h3>Se abre tu ficha</h3><p>Directamente en la ventana de escribir la reseña de Google, con las estrellas.</p></li>
+        <li><h3>Más reseñas</h3><p>Más reseñas recientes hacen que salgas mejor en Google Maps y que te elijan más.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-servilleteros">
+    <div class="envoltura dos dos--invertido">
+      <div>
+        <p class="nota">y en cada mesa</p>
+        <h2 id="titulo-servilleteros">Servilleteros con tu carta y la imagen de tu local</h2>
+        <p class="entradilla">El tótem se encarga de las reseñas al salir; los servilleteros, de la carta al sentarse. Los hacemos con tu logo y tus colores, y con el QR (y si quieres, NFC) de tu <a href="/servicios/carta-digital/">carta digital</a>.</p>
+        <p>Así el cliente se sienta, escanea y ya está mirando la carta en su móvil, sin esperar a que se la traigan. Y todo en el local va a juego: tótem, servilleteros y carta.</p>
+      </div>
+      <div class="asoma-ancla">
+        <XatuAsoma estilo="right:12%;bottom:100%" />
+        <div class="servilletero" aria-hidden="true">
+          <div class="servilletero-cuerpo">
+            <div class="servilletero-logo">CX</div>
+            <p class="servilletero-nombre">Casa Xatu</p>
+            <Qr url={`${SITIO.url}/demo/carta/`} etiqueta="QR de ejemplo en un servilletero" clase="qr" />
+            <p>Escanea y mira la carta</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</PaginaServicio>

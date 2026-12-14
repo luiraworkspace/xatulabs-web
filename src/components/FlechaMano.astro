@@ -1,0 +1,7 @@
+---
+// Flecha dibujada a mano. «direccion» elige hacia dónde apunta. Se dibuja al entrar en pantalla.
+interface Props { direccion?: 'derecha' | 'izquierda' | 'abajo'; clase?: string }
+const { direccion = 'derecha', clase = 'flecha-mano' } = Astro.props;
+const giro = { derecha: '', izquierda: 'scale(-1 1) translate(-80 0)', abajo: 'rotate(70 40 25)' }[direccion];
+---
+<svg class={clase} viewBox="0 0 80 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform={giro}><path pathLength="1" d="M4 12 C 22 4, 46 8, 60 30" /><path pathLength="1" d="M48 28 L 61 32 L 66 18" /></g></svg>

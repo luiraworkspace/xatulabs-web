@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Llamada from '../components/Llamada.astro';
+import XatuVivo from '../components/XatuVivo.astro';
+---
+<Base titulo="Quiénes somos" descripcion="Xatu Labs es una marca de Oviedo que ayuda a bares, restaurantes y comercios de Asturias a conseguir clientes con webs, cartas digitales, reseñas y apps.">
+  <section class="heroe">
+    <div class="envoltura dos">
+      <div>
+        <p class="etiqueta">quiénes somos</p>
+        <h1>Un xatu de Oviedo con ganas de comerse el prao</h1>
+        <p class="entradilla">Un <em>xatu</em> es un ternero: joven, cabezón y siempre con hambre. Nos pareció un buen nombre para un estudio pequeño de Oviedo que hace webs, cartas y apps para los negocios de aquí.</p>
+        <p>Programamos nosotros, contestamos nosotros y, si hace falta, vamos a tu local a verlo.</p>
+      </div>
+      <div class="heroe-visual"><XatuVivo /></div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-como-somos">
+    <div class="envoltura">
+      <div class="seccion-cabeza"><h2 id="titulo-como-somos">Cómo somos</h2></div>
+      <ol class="pasos pasos--3">
+        <li><h3>Cerca</h3><p>Estamos en Oviedo. Si tu negocio está en Asturias, nos acercamos.</p></li>
+        <li><h3>Claros</h3><p>Los precios están en la web y la propuesta cabe en una página. Si algo no te hace falta, te lo decimos.</p></li>
+        <li><h3>Lo hacemos nosotros</h3><p>Nada de revender plantillas: el código y el diseño salen de aquí.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-por-que">
+    <div class="envoltura dos">
+      <div>
+        <p class="nota">la historia del xatu</p>
+        <h2 id="titulo-por-que">Por qué un xatu</h2>
+        <p class="entradilla">En Asturias, un <em>xatu</em> es un ternero: joven, cabezón y siempre con hambre. Así nos vemos: con ganas de comernos el prao.</p>
+        <p>Y el prao son los negocios de aquí: el bar que reimprime la carta cada vez que sube la sidra, la tienda que no sale en Google Maps aunque lleve treinta años abierta, la sidrería con reseñas de 2019. Ahí es donde queremos pastar.</p>
+        <p>Además, es curioso: lo mira todo. Si has movido el ratón por esta web, ya te habrás dado cuenta.</p>
+        <p>Lo del morro naranja… eso ya es cosa nuestra.</p>
+      </div>
+      <div class="precio">
+        <p class="nota">cosas que no vas a oír aquí</p>
+        <ul class="lista-no">
+          <li>«Eso es muy técnico, no lo entenderías.»</li>
+          <li>«El presupuesto te lo mando la semana que viene.»</li>
+          <li>«Para cambiar el precio de la fabada, abre una incidencia.»</li>
+          <li>«En el ordenador se ve perfecta; en el móvil, ya veremos.»</li>
+          <li>«Pon una foto de stock, que nadie se fija.»</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Llamada />
+</Base>

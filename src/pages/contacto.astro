@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import XatuAsoma from '../components/XatuAsoma.astro';
+import { SITIO, correoCon } from '../datos/sitio';
+---
+<Base titulo="Contacto" descripcion="Escribe a Xatu Labs: cuéntanos qué negocio tienes y te contestamos con una propuesta clara. Oviedo, Asturias.">
+  <section class="heroe">
+    <div class="envoltura dos">
+      <div>
+        <p class="etiqueta">escríbenos</p>
+        <h1>Cuéntanos qué negocio tienes</h1>
+        <p class="entradilla">Cuantas más cosas nos cuentes de tu negocio, más útil será la primera respuesta.</p>
+        <p class="heroe-botones"><a class="boton" href={correoCon('Quiero información')}><Icono nombre="correo" /> {SITIO.correo}</a></p>
+      </div>
+      <div class="precio">
+        <XatuAsoma estilo="right:1.5rem;bottom:100%" />
+        <p class="nota">pa que vayamos al grano</p>
+        <h2>Qué contarnos</h2>
+        <ul class="lista-check">
+          <li><Icono nombre="check" clase="icono icono--check" />Qué negocio tienes y dónde está.</li>
+          <li><Icono nombre="check" clase="icono icono--check" />Qué te gustaría conseguir: más reservas, más reseñas, vender por internet…</li>
+          <li><Icono nombre="check" clase="icono icono--check" />Lo que ya tienes: web, ficha de Google, redes.</li>
+          <li><Icono nombre="check" clase="icono icono--check" />Cómo prefieres que te contactemos.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

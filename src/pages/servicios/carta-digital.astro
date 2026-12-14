@@ -1,0 +1,79 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+import Movil from '../../components/Movil.astro';
+import Qr from '../../components/Qr.astro';
+import { SITIO } from '../../datos/sitio';
+---
+<PaginaServicio
+  slug="carta-digital"
+  titulo="Tu carta en el móvil del cliente, y la cambias tú"
+  entradilla="El cliente escanea el QR o acerca el móvil al soporte NFC y ve tu carta con tu logo y tus colores, sin descargar nada. Cuando cambias un precio o se acaba un plato, lo cambias tú desde tu cuenta, al momento."
+  descripcion="Carta digital para bares y restaurantes con QR y NFC: con tu imagen, fotos de los platos, iconos de alérgenos, varios idiomas y gestionada por ti desde tu cuenta. Cuota mensual con mantenimiento."
+  incluye={[
+    'La carta con tu logo, tus colores y una foto de cada plato.',
+    'Acceso para que la actualices tú: platos, precios, fuera de carta y agotados.',
+    'Iconos de alérgenos en cada plato, y de carne para quien no la come, con un filtro para ocultar lo que el cliente no puede tomar.',
+    'La carta en español y en inglés.',
+    'Tus códigos QR listos para imprimir y la configuración de los soportes NFC.',
+    'Alojamiento, copias de seguridad y mantenimiento incluidos en la cuota.',
+  ]}
+  notaPrecio="Los servilleteros y soportes con QR o NFC se presupuestan aparte, según cuántos necesites."
+  preguntas={[
+    { p: '¿El cliente tiene que descargar una app?', r: 'No. El QR o el NFC abren la carta en el navegador del móvil, como una página web.' },
+    { p: '¿Puedo cambiar precios y platos yo mismo?', r: 'Sí. Entras con tu cuenta desde el móvil o el ordenador, cambias lo que quieras y el cliente lo ve al momento. Si prefieres que lo hagamos nosotros, nos escribes.' },
+    { p: '¿Qué es el NFC?', r: 'Es lo mismo que usa el móvil para pagar con tarjeta. El cliente acerca el móvil al soporte y se abre la carta, sin tener que enfocar el QR. Lo tienen casi todos los móviles actuales.' },
+    { p: '¿Sirve para cumplir con la información de alérgenos?', r: 'La carta muestra los alérgenos que tú indiques en cada plato. Qué alérgenos lleva cada plato lo sabes tú; nosotros te lo ponemos fácil para que esté siempre al día.' },
+    { p: '¿Y si quiero dejar la suscripción?', r: 'La cuota cubre el alojamiento y el mantenimiento de la carta mientras la uses. Las condiciones de baja van por escrito en la propuesta, antes de empezar.' },
+  ]}
+>
+  <Fragment slot="visual">
+    <Movil src="/demo/carta/" titulo="Demostración de carta digital de un restaurante inventado" />
+  </Fragment>
+
+  <section class="seccion" aria-labelledby="titulo-como">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-como">Cómo funciona</h2>
+      </div>
+      <ol class="pasos pasos--3">
+        <li><h3>El cliente se sienta</h3><p>Escanea el QR del servilletero o acerca el móvil al soporte NFC de la mesa.</p></li>
+        <li><h3>Ve tu carta</h3><p>Con tu imagen, por secciones, con alérgenos y en su idioma. Sin descargar nada.</p></li>
+        <li><h3>Tú la tienes al día</h3><p>¿Se acabó el pixín? Lo marcas como agotado desde el móvil y deja de pedirse.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-prueba">
+    <div class="envoltura dos">
+      <div>
+        <h2 id="titulo-prueba">Pruébala en tu móvil</h2>
+        <p class="entradilla">Escanea el código y abre la carta de Casa Xatu, un restaurante inventado. Cambia el idioma, oculta los platos con gluten o salta a los postres.</p>
+        <div class="prueba-qr">
+          <Qr url={`${SITIO.url}/demo/carta/`} etiqueta="Código QR que abre la carta de demostración" />
+          <p>O ábrela aquí: <a href="/demo/carta/">carta de demostración</a></p>
+        </div>
+      </div>
+      <div>
+        <h2>Una carta hecha para ti, no una plantilla genérica</h2>
+        <p>Todas nuestras cartas funcionan igual por dentro, y por eso son rápidas, fiables y baratas de mantener. Por fuera, cada una lleva la imagen de su restaurante: logo, colores, fotos y tono.</p>
+        <p>Y si mañana abres otro local, se duplica en un momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-servilleteros">
+    <div class="envoltura dos dos--invertido">
+      <div>
+        <h2 id="titulo-servilleteros">Servilleteros con tu carta y tu imagen</h2>
+        <p class="entradilla">El QR tiene que estar donde mira el cliente: en la mesa. Te hacemos servilleteros y soportes con la imagen de tu local (tu logo y tus colores) y el QR de tu carta y, si quieres, con NFC.</p>
+        <p>Así nadie tiene que esperar a que le traigan la carta, y en la terraza no se vuela ninguna.</p>
+      </div>
+      <div class="servilletero" aria-hidden="true">
+        <div class="servilletero-cuerpo">
+          <Qr url={`${SITIO.url}/demo/carta/`} etiqueta="QR de ejemplo en un servilletero" clase="qr" />
+          <p>Escanea y mira la carta</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</PaginaServicio>

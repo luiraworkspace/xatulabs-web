@@ -1,0 +1,112 @@
+---
+import '../estilos/global.css';
+import Logo from '../components/Logo.astro';
+import { SITIO, MENU, correoCon } from '../datos/sitio';
+import { SERVICIOS } from '../datos/servicios';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Demos y borradores: fuera de buscadores y del sitemap. */
+  noindex?: boolean;
+  /** Datos estructurados extra de la página (schema.org). */
+  esquema?: object[];
+  claseMain?: string;
+}
+const { titulo, descripcion, noindex = false, esquema = [], claseMain } = Astro.props;
+const ruta = Astro.url.pathname;
+const canonica = new URL(ruta, SITIO.url).href;
+const tituloCompleto = ruta === '/' ? titulo : `${titulo} · ${SITIO.nombre}`;
+
+const organizacion = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITIO.url}/#xatulabs`,
+  name: SITIO.nombre,
+  url: `${SITIO.url}/`,
+  email: SITIO.correo,
+  logo: `${SITIO.url}/assets/icono-180.png`,
+  image: `${SITIO.url}/assets/og.png`,
+  description: 'Presencia digital y captación de clientes para negocios: páginas web, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, tótems de reseñas, tiendas online y apps.',
+  address: { '@type': 'PostalAddress', addressLocality: SITIO.ciudad, addressRegion: SITIO.region, addressCountry: 'ES' },
+  areaServed: { '@type': 'AdministrativeArea', name: SITIO.region },
+};
+const datos = [organizacion, ...esquema];
+const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWith(href));
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{tituloCompleto}</title>
+<meta name="description" content={descripcion}>
+{noindex ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={canonica}>}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icono-180.png">
+<link rel="preload" href="/assets/fuentes/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#F7F2E8">
+<link rel="preload" href="/assets/fuentes/caveat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITIO.nombre}>
+<meta property="og:title" content={tituloCompleto}>
+<meta property="og:description" content={descripcion}>
+<meta property="og:url" content={canonica}>
+<meta property="og:image" content={`${SITIO.url}/assets/og.png`}>
+<meta property="og:locale" content="es_ES">
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(datos.length === 1 ? datos[0] : datos)} />}
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="/" aria-label="Xatu Labs, inicio"><Logo />Xatu Labs</a>
+    <nav class="menu-ancho" aria-label="Principal">
+      {MENU.map((m) => <a href={m.href} aria-current={activo(m.href) ? 'page' : undefined}>{m.texto}</a>)}
+      <a class="boton boton--peque" href="/contacto/">Contacto</a>
+    </nav>
+    <details class="menu-movil">
+      <summary>Menú</summary>
+      <nav aria-label="Principal (móvil)">
+        {MENU.map((m) => <a href={m.href} aria-current={activo(m.href) ? 'page' : undefined}>{m.texto}</a>)}
+        <a href="/contacto/">Contacto</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="contenido" class={claseMain}>
+  <slot />
+</main>
+
+<footer class="pie">
+  <div class="envoltura pie-rejilla">
+    <div>
+      <a class="marca marca--pie" href="/"><Logo cabeza="#F7F2E8" />Xatu Labs</a>
+      <p class="nota">fechu n’Asturies</p>
+      <p>Webs, cartas digitales, reseñas y apps para negocios de {SITIO.region}.</p>
+      <p><a href={correoCon('Quiero información')}>{SITIO.correo}</a></p>
+    </div>
+    <nav aria-label="Servicios">
+      <p class="pie-titulo">Servicios</p>
+      {SERVICIOS.map((s) => <a href={`/servicios/${s.slug}/`}>{s.nombre}</a>)}
+    </nav>
+    <nav aria-label="Xatu Labs">
+      <p class="pie-titulo">Xatu Labs</p>
+      <a href="/hosteleria/">Hostelería</a>
+      <a href="/comercios/">Comercios</a>
+      <a href="/productos/">Productos</a>
+      <a href="/sobre-nosotros/">Quiénes somos</a>
+      <a href="/contacto/">Contacto</a>
+    </nav>
+  </div>
+  <div class="envoltura pie-legal">
+    <span>© 2026 Xatu Labs · {SITIO.ciudad}, {SITIO.region}</span>
+    <nav aria-label="Legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
+  </div>
+</footer>
+<script>
+  import '../scripts/efectos.ts';
+</script>
+</body>
+</html>

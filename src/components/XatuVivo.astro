@@ -1,0 +1,17 @@
+---
+// El xatu de «Quiénes somos»: llega trotando, guiña un ojo y luego sigue el cursor con la mirada (y la cabeza) por
+// toda la página (la mirada, en src/scripts/xatu.ts). Al hacerle clic vuelve a guiñar.
+import Xatu from './Xatu.astro';
+---
+<div class="xatu-vivo" data-xatu data-xatu-gira role="img" aria-label="El xatu de Xatu Labs, que te sigue con la mirada" title="¡Hola!"><Xatu /></div>
+
+<script>
+  import { guinar } from '../scripts/xatu';
+  const xatu = document.querySelector<HTMLElement>('.xatu-vivo');
+  if (xatu) {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      xatu.addEventListener('animationend', (e) => { if (e.target === xatu) setTimeout(() => guinar(xatu), 250); }, { once: true });
+    }
+    xatu.addEventListener('click', () => guinar(xatu));
+  }
+</script>

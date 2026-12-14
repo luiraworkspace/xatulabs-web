@@ -1,0 +1,75 @@
+---
+import XatuAsoma from '../components/XatuAsoma.astro';
+import Base from '../layouts/Base.astro';
+import Movil from '../components/Movil.astro';
+import TarjetaServicio from '../components/TarjetaServicio.astro';
+import Faq from '../components/Faq.astro';
+import Llamada from '../components/Llamada.astro';
+import Precio from '../components/Precio.astro';
+import Icono from '../components/Icono.astro';
+import Subrayado from '../components/Subrayado.astro';
+import { servicio } from '../datos/servicios';
+import { correoCon } from '../datos/sitio';
+const lista = ['carta-digital', 'totem-resenas', 'paginas-web', 'ficha-de-google'].map(servicio);
+const preguntas = [
+  { p: '¿Tengo que contratarlo todo?', r: 'No. Cada pieza funciona sola. Juntas funcionan mejor, y por eso las ofrecemos también en paquete.' },
+  { p: '¿Sirve para un bar pequeño?', r: 'Sí. Para un bar con diez mesas, una carta en el móvil y un tótem en la barra ya se notan.' },
+  { p: '¿Quién cambia la carta cuando cambia el menú?', r: 'Tú, desde tu cuenta y en un minuto. Si un día no puedes, nos lo pides.' },
+];
+const esquema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }];
+---
+<Base titulo="Para bares, restaurantes y sidrerías" descripcion="Carta digital con QR y NFC, servilleteros con QR, tótem de reseñas, web y ficha de Google para bares, restaurantes y sidrerías de Asturias." esquema={esquema}>
+  <section class="heroe">
+    <div class="envoltura heroe-rejilla">
+      <div>
+        <p class="etiqueta">pa bares, sidrerías y restaurantes</p>
+        <h1>Más mesas llenas y <Subrayado>menos</Subrayado> cartas plastificadas</h1>
+        <p class="entradilla">La carta en el móvil del cliente, un tótem en la barra para que te dejen reseñas y una web que responde lo de siempre (horario, dónde aparcar, si hay menú) antes de que te llamen.</p>
+        <p class="heroe-botones">
+          <a class="boton" href={correoCon('Información: paquete de hostelería')}>Quiero el paquete de hostelería</a>
+          <a class="enlace-flecha" href="#paquete">Qué lleva <Icono nombre="flecha" clase="icono icono--peque" /></a>
+        </p>
+      </div>
+      <div class="heroe-visual">
+        <Movil src="/demo/carta/" titulo="Demostración de carta digital de un restaurante inventado" />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-dia">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-dia">Lo que cambia en tu día a día</h2>
+      </div>
+      <ol class="pasos pasos--4">
+        <li><h3>Antes de venir</h3><p>Te encuentran en Google Maps con fotos, horario, carta y reseñas recientes.</p></li>
+        <li><h3>En la mesa</h3><p>Escanean el QR del servilletero y ven la carta al momento, en su idioma.</p></li>
+        <li><h3>En cocina</h3><p>¿Se acabó un plato? Lo marcas como agotado desde el móvil.</p></li>
+        <li><h3>Al pagar</h3><p>Acercan el móvil al tótem y te dejan la reseña allí mismo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" id="paquete" aria-labelledby="titulo-paquete">
+    <div class="envoltura">
+      <div class="seccion-cabeza">
+        <h2 id="titulo-paquete">El paquete de hostelería</h2>
+        <p class="entradilla">Las cuatro piezas, con servilleteros para tus mesas con tu carta digital y la imagen de tu local. También se contratan por separado.</p>
+      </div>
+      <div class="tarjetas asoma-ancla"><XatuAsoma estilo="right:9%;bottom:100%" />{lista.map((s) => <TarjetaServicio s={s} />)}</div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-precio-paquete">
+    <div class="envoltura incluye-rejilla">
+      <div>
+        <h2 id="titulo-precio-paquete">Cuánto cuesta</h2>
+        <p class="entradilla">La carta digital va con cuota mensual, que incluye el mantenimiento. El tótem y los servilleteros se pagan una sola vez. La web y la ficha de Google, según lo que necesites.</p>
+      </div>
+      <Precio cobro="por-definir" nota="Precio del paquete completo de hostelería." />
+    </div>
+  </section>
+
+  <Faq preguntas={preguntas} />
+  <Llamada nota="¿pasamos a verte?" titulo="Cuéntanos cómo es tu local" asunto="Información: paquete de hostelería" />
+</Base>

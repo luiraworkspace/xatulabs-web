@@ -1,13 +1,45 @@
 # xatulabs.es
 
-Web de Xatu Labs. HTML y CSS estáticos, sin paso de compilación, servidos con GitHub Pages desde la raíz de `main`
-(fichero `CNAME`; `.nojekyll` para que se sirva tal cual).
+Web de Xatu Labs, la marca de presencia digital y captación de clientes: páginas web, SEO y GEO, ficha de Google,
+carta digital con QR y NFC, servilleteros con QR, tótems de reseñas, tiendas online, y apps y juegos (los propios van
+en `/productos/`).
 
-- DNS en DonDominio: registros A y AAAA de GitHub Pages en la raíz y `www` como CNAME a `luiraworkspace.github.io`.
-- Sin cookies, sin analítica y sin recursos de terceros: las fuentes van en `assets/fuentes/`.
-- Antes de publicar: `python scripts/comprobar.py --controles` (rutas, borradores sin enlazar ni indexar, terceros,
-  peso, contraste, HTML, enlaces y notas internas; cada comprobación con su control negativo).
-- `/bulo/` y `/bulo/privacidad/` son borradores: `noindex`, fuera del sitemap y sin enlace desde la portada.
-- Pendiente: datos del titular en el aviso legal, buzón `hola@xatulabs.es`, logo definitivo y `app-ads.txt` cuando
-  exista la cuenta de AdMob.
+Astro con salida estática, servida por GitHub Pages en https://xatulabs.es.
+
+## Trabajar
+
+```sh
+npm ci
+npm run dev        # http://localhost:4321
+npm run build      # astro check + astro build → dist/
+python scripts/comprobar.py --controles   # comprueba dist/ y demuestra que cada comprobación sabe fallar
+python scripts/comprobar.py --publicar    # lo mismo, y cualquier TODO que quede es un fallo
+```
+
+## Estructura
+
+- `src/pages/`: una página por ruta. `demo/carta` es la carta de demostración (restaurante inventado, `noindex`).
+- `src/layouts/Base.astro` (cabecera, pie, metadatos, datos estructurados) y `PaginaServicio.astro` (plantilla de
+  servicio: visual, qué incluye, precio, preguntas y contacto).
+- `src/datos/`: datos del sitio, menú, páginas del sitemap y catálogo de servicios con su forma de cobro.
+- `src/estilos/global.css`: la hoja única. `public/`: fuentes, imágenes, `CNAME` y `.nojekyll`.
+- `sitemap.xml`, `robots.txt` y `llms.txt` se generan desde `src/pages/*.ts`.
+
+## Reglas
+
+- Estilo: papel, tinta y naranja (`#FF5B1F` de fondo con texto en tinta; `#B83A0B` para texto), bordes marcados y
+  notas a mano en Caveat. El naranja claro nunca va como texto sobre papel: no llega al contraste.
+- Sin cookies, sin analítica y sin recursos de terceros: las fuentes van en `public/assets/fuentes/` y los QR se
+  generan al compilar.
+- Lo que no está decidido (precios, teléfono, equipo) va como `TODO` y sale resaltado. `--publicar` no deja salir
+  la web con ninguno.
+- `/productos/bulo/privacidad/` es borrador: `noindex`, fuera del sitemap y sin enlace desde las páginas públicas.
+  `/bulo/` y `/bulo/privacidad/` redirigen a su sitio nuevo.
+- Publicar: `bash scripts/publicar.sh` compila, comprueba (`comprobar.py --publicar`) y sube `dist/` a la rama
+  `gh-pages`, que es la que sirve GitHub Pages («Deploy from a branch», `gh-pages`, `/`). Para publicar solo con
+  cada push a `main` habría que subir una acción de GitHub, y el token de `gh` necesita el permiso `workflow`.
+- Pendiente: precios (salen «A consultar»; solo el tótem tiene precio, 79 € + IVA y 49 € las siguientes unidades),
+  teléfono o WhatsApp, SEO y seguridad (repaso), fotos de los platos de la demo (campo `foto`
+  en `src/pages/demo/carta.astro`), logo definitivo (y con él `favicon.svg`, `icono-180.png` y `og.png`), `app-ads.txt` cuando exista
+  la cuenta de AdMob, y llevar la privacidad de Apuntaxi a `/productos/apuntaxi/privacidad/`.
 - Este repo es público: aquí solo entra lo que puede leer cualquiera.

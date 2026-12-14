@@ -1,0 +1,31 @@
+---
+// Móvil realista con una página dentro (las demos): marco metálico con grosor (capas en 3D), botones laterales, isla,
+// barra de estado y reflejo del cristal. Va inclinado, como apoyado sobre la página, y se mueve con el ratón
+// (src/scripts/efectos.ts). El iframe carga en diferido para no pesar en la portada.
+interface Props { src: string; titulo: string; color?: string }
+const { src, titulo, color = '#2B4A3B' } = Astro.props;
+const CAPAS = 22; // grosor del canto, una capa por píxel
+---
+<div class="movil" data-inclinar>
+  <div class="movil-cuerpo">
+    {Array.from({ length: CAPAS }, (_, i) => (
+      <span class:list={['movil-canto', { 'movil-canto--fondo': i === CAPAS - 1 }]} style={`--z:${-(i + 1)}px;--luz:${(Math.sin(((i + 1) / CAPAS) * Math.PI) * 0.6 + 0.4).toFixed(2)}`} aria-hidden="true"></span>
+    ))}
+    <div class="movil-frente">
+      <span class="movil-tecla movil-tecla--accion" aria-hidden="true"></span>
+      <span class="movil-tecla movil-tecla--sube" aria-hidden="true"></span>
+      <span class="movil-tecla movil-tecla--baja" aria-hidden="true"></span>
+      <span class="movil-tecla movil-tecla--encendido" aria-hidden="true"></span>
+      <div class="movil-pantalla">
+        <div class="movil-estado" style={`background:${color}`} aria-hidden="true">
+          <span>9:41</span>
+          <span class="movil-isla"></span>
+          <span class="movil-iconos"><i class="movil-cobertura"></i><i class="movil-wifi"></i><i class="movil-bateria"></i></span>
+        </div>
+        <iframe src={src} title={titulo} loading="lazy"></iframe>
+        <span class="movil-barra" aria-hidden="true"></span>
+      </div>
+      <span class="movil-brillo" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>

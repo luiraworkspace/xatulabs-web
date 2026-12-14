@@ -1,0 +1,44 @@
+// Datos comunes de la web.
+
+export const SITIO = {
+  nombre: 'Xatu Labs',
+  url: 'https://xatulabs.es',
+  correo: 'hola@xatulabs.es',
+  ciudad: 'Oviedo',
+  region: 'Asturias',
+};
+
+/** Enlace de correo con el asunto ya puesto. */
+export function correoCon(asunto: string): string {
+  return `mailto:${SITIO.correo}?subject=${encodeURIComponent(asunto)}`;
+}
+
+export const MENU = [
+  { href: '/hosteleria/', texto: 'Hostelería' },
+  { href: '/comercios/', texto: 'Comercios' },
+  { href: '/servicios/', texto: 'Servicios' },
+  { href: '/productos/', texto: 'Productos' },
+  { href: '/sobre-nosotros/', texto: 'Quiénes somos' },
+];
+
+/** Páginas que van al sitemap. Las demás llevan noindex (demos y borradores). */
+export const PUBLICAS = [
+  '/',
+  '/hosteleria/',
+  '/comercios/',
+  '/servicios/',
+  '/servicios/carta-digital/',
+  '/servicios/totem-resenas/',
+  '/servicios/paginas-web/',
+  '/servicios/tiendas-online/',
+  '/servicios/seo-y-geo/',
+  '/servicios/ficha-de-google/',
+  '/servicios/apps-y-juegos/',
+  '/productos/',
+  '/productos/apuntaxi/',
+  '/productos/bulo/',
+  '/sobre-nosotros/',
+  '/contacto/',
+  '/aviso-legal/',
+  '/privacidad/',
+];

@@ -1,0 +1,43 @@
+---
+import PaginaServicio from '../../layouts/PaginaServicio.astro';
+---
+<PaginaServicio
+  slug="paginas-web"
+  titulo="Una web que trae clientes, no solo una tarjeta de visita"
+  entradilla="Rápida en el móvil, clara a la primera y preparada para salir en Google y en los asistentes de IA. Con tu teléfono, tu horario y cómo llegar siempre a mano."
+  descripcion="Páginas web para negocios de Asturias: rápidas, claras, pensadas para el móvil y preparadas para SEO y GEO desde el primer día."
+  incluye={[
+    'Diseño con tu imagen, pensado primero para el móvil.',
+    'Te ayudamos con los textos y las fotos para que se entienda qué haces y por qué elegirte.',
+    'Botones para llamar, escribir por WhatsApp o ir con el mapa, siempre visibles.',
+    'SEO y GEO básicos desde el primer día: títulos, datos estructurados y velocidad.',
+    'Dominio, correo y alojamiento: te ayudamos a contratarlos o a pasar los que ya tienes.',
+    'Aviso legal y política de privacidad.',
+  ]}
+  preguntas={[
+    { p: '¿Cuánto se tarda?', r: 'Depende de cuántas páginas lleve y de que tengamos los textos y las fotos. En la propuesta te ponemos la fecha por escrito.' },
+    { p: '¿Puedo cambiar cosas yo después?', r: 'Sí. Te dejamos la forma de cambiar lo que más se toca, como horarios o avisos, o nos lo pides y lo hacemos nosotros.' },
+    { p: '¿Y si ya tengo web?', r: 'La miramos y te decimos con sinceridad si merece la pena rehacerla o basta con mejorarla.' },
+    { p: '¿El dominio es mío?', r: 'Sí. El dominio va a tu nombre, no al nuestro, para que nunca dependas de nosotros.' },
+  ]}
+>
+  <div slot="visual" class="maqueta" role="img" aria-label="Maqueta de la web de un negocio en el navegador">
+    <div class="maqueta-barra"><i></i><i></i><i></i><span>tunegocio.es</span></div>
+    <div class="maqueta-cuerpo">
+      <div class="maqueta-heroe"><b>Panadería de barrio desde 1987</b>Pan de masa madre, todos los días a las 7.<br><em>Llamar ahora</em></div>
+      <div class="maqueta-rejilla"><div>Horario</div><div>Cómo llegar</div><div>Pedidos</div></div>
+    </div>
+  </div>
+
+  <section class="seccion" aria-labelledby="titulo-como">
+    <div class="envoltura">
+      <div class="seccion-cabeza"><h2 id="titulo-como">Cómo la hacemos</h2></div>
+      <ol class="pasos pasos--4">
+        <li><h3>Tu negocio</h3><p>Qué vendes, a quién y qué te diferencia. Sin eso, ninguna web funciona.</p></li>
+        <li><h3>Primera versión</h3><p>Te enseñamos la web funcionando, no un dibujo, y la revisas en tu móvil.</p></li>
+        <li><h3>Ajustes</h3><p>Cambiamos lo que haga falta hasta que te guste.</p></li>
+        <li><h3>Publicada</h3><p>En tu dominio, con Google avisado y lista para recibir visitas.</p></li>
+      </ol>
+    </div>
+  </section>
+</PaginaServicio>

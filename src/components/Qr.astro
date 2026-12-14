@@ -1,0 +1,9 @@
+---
+// Código QR generado al compilar (SVG en línea, sin servicios externos).
+import QRCode from 'qrcode';
+interface Props { url: string; etiqueta: string; clase?: string }
+const { url, etiqueta, clase = 'qr' } = Astro.props;
+const svg = (await QRCode.toString(url, { type: 'svg', margin: 1, color: { dark: '#1A1A22', light: '#FFFFFF' } }))
+  .replace('<svg ', `<svg role="img" aria-label="${etiqueta}" `);
+---
+<div class={clase} set:html={svg} />
