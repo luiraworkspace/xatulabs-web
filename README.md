@@ -38,10 +38,16 @@ python scripts/comprobar.py --publicar    # lo mismo, y cualquier TODO que quede
 - Publicar: `bash scripts/publicar.sh` compila, comprueba (`comprobar.py --publicar`) y sube `dist/` a la rama
   `gh-pages`, que es la que sirve GitHub Pages («Deploy from a branch», `gh-pages`, `/`). Para publicar solo con
   cada push a `main` habría que subir una acción de GitHub, y el token de `gh` necesita el permiso `workflow`.
-- Precios (todos + IVA, «desde»): web 590 €, SEO y GEO 290 € (seguimiento 90 €/mes), ficha de Google 120 €, carta
+- Precios: en `src/datos/servicios.ts` (`importe` y `notaPrecio`), de donde salen la página, sus datos
+  estructurados y `llms.txt`; los paquetes, en `hosteleria.astro` y `comercios.astro` (y en `llms.txt.ts`).
+  Todos + IVA, «desde»: web 590 €, SEO y GEO 290 € (seguimiento 90 €/mes), ficha de Google 120 €, carta
   digital 29 €/mes (alta 99 €; servilleteros 19 € cada uno), tienda online 1.490 €, tótem 79 € (49 € los siguientes),
   apps 2.900 €, paquete hostelería 690 € + carta, paquete comercios 890 €.
-- Pendiente: teléfono o WhatsApp, SEO y seguridad (repaso), fotos de los platos de la demo (campo `foto`
-  en `src/pages/demo/carta.astro`), `app-ads.txt` cuando exista
-  la cuenta de AdMob, y llevar la privacidad de Apuntaxi a `/productos/apuntaxi/privacidad/`.
+- SEO y GEO: títulos con lugar y precio, FAQ con la pregunta del precio, datos estructurados (Offer,
+  BreadcrumbList, FAQPage, WebSite, SoftwareApplication), `llms.txt` y clave de IndexNow
+  (`public/e347a85bfb2c3cc10c251fd3661f4d07.txt`: tras publicar cambios grandes, se mandan las URL del sitemap a
+  `https://api.indexnow.org/indexnow`). Falta lo que va fuera de la web: Search Console, Bing Webmaster Tools,
+  Perfil de Empresa de Google de Xatu Labs y directorios.
+- Pendiente: seguridad (repaso), `app-ads.txt` cuando exista la cuenta de AdMob, y llevar la privacidad de
+  Apuntaxi a `/productos/apuntaxi/privacidad/`.
 - Este repo es público: aquí solo entra lo que puede leer cualquiera.
