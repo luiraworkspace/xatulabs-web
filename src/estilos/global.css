@@ -401,6 +401,9 @@ html.js .asoma:not(.visto) .xatu-svg,.asoma.agachado .xatu-svg{translate:0 105%;
 .asoma--izquierda{left:0;transform-origin:0 100%;transform:rotate(90deg)}
 .asoma--derecha{right:0;transform-origin:100% 100%;transform:rotate(-90deg)}
 .asoma--grande{width:9rem;height:5.6rem}
+/* Los de lado se asoman desde el borde de la pantalla: solo cuando hay margen libre junto al contenido (72rem),
+   para que nunca tapen texto. */
+@media (max-width:79.99rem){.asoma--izquierda,.asoma--derecha{display:none}}
 @media (prefers-reduced-motion:no-preference){
   .xatu-vivo{animation:xatu-llega 1.25s cubic-bezier(.3,.7,.4,1) both}
   @keyframes xatu-llega{
