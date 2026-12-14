@@ -11,6 +11,13 @@ export interface Servicio {
   /** Para qué sirve en el embudo: que te encuentren, que te elijan o que te recomienden. */
   objetivo: 'encontrar' | 'elegir' | 'recomendar' | 'a-medida';
   icono: string;
+  /** <title> de su página: qué es y dónde, para buscadores (≤ 60 caracteres con la marca). */
+  tituloSeo: string;
+  /** Pregunta de precio del FAQ, como la haría el cliente en Google o a una IA. */
+  preguntaPrecio: string;
+  /** Precio «desde», sin IVA (p. ej. «590 €»), y la letra pequeña. Lo usan la página, sus datos estructurados y llms.txt. */
+  importe: string;
+  notaPrecio: string;
 }
 
 export const SERVICIOS: Servicio[] = [
@@ -21,6 +28,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'pago-unico',
     objetivo: 'encontrar',
     icono: 'web',
+    tituloSeo: 'Diseño de páginas web en Asturias, desde 590 € · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cuesta una página web para mi negocio?',
+    importe: '590 €',
+    notaPrecio: 'Web de una sola página con todo lo esencial. Con más páginas, reservas o varios idiomas, te damos el precio cerrado en la propuesta. El dominio y el alojamiento los pagas aparte, a tu nombre.',
   },
   {
     slug: 'seo-y-geo',
@@ -29,6 +40,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'pago-unico',
     objetivo: 'encontrar',
     icono: 'lupa',
+    tituloSeo: 'SEO local y GEO en Asturias: Google e IA · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cuesta el SEO y GEO?',
+    importe: '290 €',
+    notaPrecio: 'Puesta a punto completa. Si quieres que sigamos cada mes (revisar, ajustar y contarte cómo vas): desde 90 € + IVA al mes.',
   },
   {
     slug: 'ficha-de-google',
@@ -37,6 +52,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'pago-unico',
     objetivo: 'encontrar',
     icono: 'mapa',
+    tituloSeo: 'Ficha de Google (Perfil de Empresa) en Asturias · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cobráis por hacerme la ficha de Google?',
+    importe: '120 €',
+    notaPrecio: 'Ficha nueva o puesta al día: datos, horarios, categorías, fotos y verificación.',
   },
   {
     slug: 'carta-digital',
@@ -45,6 +64,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'suscripcion',
     objetivo: 'elegir',
     icono: 'carta',
+    tituloSeo: 'Carta digital QR y NFC para restaurantes · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cuesta la carta digital?',
+    importe: '29 €',
+    notaPrecio: 'Alta y puesta en marcha: 99 € + IVA, una vez. Servilleteros con tu carta y tu imagen: desde 19 € + IVA cada uno.',
   },
   {
     slug: 'tiendas-online',
@@ -53,6 +76,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'pago-unico',
     objetivo: 'elegir',
     icono: 'bolsa',
+    tituloSeo: 'Tiendas online para comercios de Asturias · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cuesta una tienda online?',
+    importe: '1.490 €',
+    notaPrecio: 'La plataforma de la tienda y la pasarela de pago tienen sus propias cuotas: te las explicamos antes de empezar, sin sorpresas.',
   },
   {
     slug: 'totem-resenas',
@@ -61,6 +88,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'pago-unico',
     objetivo: 'recomendar',
     icono: 'estrella',
+    tituloSeo: 'Tótem de reseñas de Google con NFC y QR · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cuesta un tótem de reseñas?',
+    importe: '79 €',
+    notaPrecio: 'El diseño y la configuración van incluidos. Cada tótem más, para otras mesas o para otro local: desde 49 € + IVA.',
   },
   {
     slug: 'apps-y-juegos',
@@ -69,6 +100,10 @@ export const SERVICIOS: Servicio[] = [
     cobro: 'pago-unico',
     objetivo: 'a-medida',
     icono: 'movil',
+    tituloSeo: 'Desarrollo de apps Android a medida en Asturias · Xatu Labs',
+    preguntaPrecio: '¿Cuánto cuesta hacer una app?',
+    importe: '2.900 €',
+    notaPrecio: 'Cada app es distinta: después de la primera conversación te damos un precio cerrado y una fecha por escrito.',
   },
 ];
 

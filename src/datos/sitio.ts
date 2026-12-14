@@ -10,6 +10,9 @@ export const SITIO = {
   region: 'Asturias',
 };
 
+/** Dónde trabajamos en persona (el resto, en remoto). Alimenta los datos estructurados y la página de contacto. */
+export const ZONAS = ['Oviedo', 'Gijón', 'Avilés', 'Siero', 'Langreo', 'Mieres', 'Llanes', 'Villaviciosa', 'Cangas de Onís', 'Cangas del Narcea'];
+
 /** Enlace de correo con el asunto ya puesto. */
 export function correoCon(asunto: string): string {
   return `mailto:${SITIO.correo}?subject=${encodeURIComponent(asunto)}`;

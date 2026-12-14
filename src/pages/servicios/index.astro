@@ -6,7 +6,7 @@ import Llamada from '../../components/Llamada.astro';
 import { SERVICIOS, OBJETIVOS } from '../../datos/servicios';
 const grupos = (['encontrar', 'elegir', 'recomendar', 'a-medida'] as const).map((o) => ({ o, ...OBJETIVOS[o], lista: SERVICIOS.filter((s) => s.objetivo === o) }));
 ---
-<Base titulo="Servicios" descripcion="Todos los servicios de Xatu Labs: páginas web, SEO y GEO, ficha de Google, carta digital QR y NFC, tiendas online, tótems de reseñas y apps.">
+<Base titulo="Servicios" tituloSeo="Servicios y precios de marketing digital en Asturias · Xatu Labs" descripcion="Todos los servicios de Xatu Labs con su precio: páginas web, SEO y GEO, ficha de Google, carta digital QR y NFC, tiendas online, tótems de reseñas y apps.">
   <section class="heroe">
     <div class="envoltura">
       <p class="etiqueta">todo lo que hacemos</p>

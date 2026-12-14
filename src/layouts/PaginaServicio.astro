@@ -6,7 +6,7 @@ import Faq, { type Pregunta } from '../components/Faq.astro';
 import Llamada from '../components/Llamada.astro';
 import Precio from '../components/Precio.astro';
 import Icono from '../components/Icono.astro';
-import { SITIO, correoCon } from '../datos/sitio';
+import { SITIO, ZONAS, correoCon } from '../datos/sitio';
 import { OBJETIVOS, servicio } from '../datos/servicios';
 
 interface Props {
@@ -16,11 +16,17 @@ interface Props {
   descripcion: string;
   incluye: string[];
   preguntas: Pregunta[];
-  notaPrecio?: string;
-  importe?: string;
 }
-const { slug, titulo, entradilla, descripcion, incluye, preguntas, notaPrecio, importe } = Astro.props;
+const { slug, titulo, entradilla, descripcion, incluye, preguntas } = Astro.props;
 const s = servicio(slug);
+const { importe, notaPrecio } = s;
+const periodo = s.cobro === 'suscripcion' ? 'al mes' : 'una vez';
+// La pregunta del precio va la primera: es lo que más se pregunta, en Google y a las IA.
+const todas: Pregunta[] = importe
+  ? [{ p: s.preguntaPrecio, r: `Desde ${importe} + IVA, ${periodo}.${notaPrecio ? ' ' + notaPrecio : ''}` }, ...preguntas]
+  : preguntas;
+const numero = importe ? Number(importe.replace(/[^\d,]/g, '').replace(',', '.')) : undefined;
+const url = `${SITIO.url}/servicios/${slug}/`;
 const esquema = [
   {
     '@context': 'https://schema.org',
@@ -29,17 +35,42 @@ const esquema = [
     description: descripcion,
     serviceType: s.nombre,
     provider: { '@id': `${SITIO.url}/#xatulabs` },
-    areaServed: { '@type': 'AdministrativeArea', name: SITIO.region },
-    url: `${SITIO.url}/servicios/${slug}/`,
+    areaServed: [{ '@type': 'AdministrativeArea', name: SITIO.region }, ...ZONAS.map((z) => ({ '@type': 'City', name: z }))],
+    url,
+    ...(numero ? {
+      offers: {
+        '@type': 'Offer',
+        url: `${url}#precio`,
+        priceCurrency: 'EUR',
+        price: numero,
+        description: `Desde ${importe} + IVA, ${periodo}.${notaPrecio ? ' ' + notaPrecio : ''}`,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: numero,
+          priceCurrency: 'EUR',
+          valueAddedTaxIncluded: false,
+          ...(s.cobro === 'suscripcion' ? { unitCode: 'MON', unitText: 'al mes' } : {}),
+        },
+      },
+    } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITIO.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Servicios', item: `${SITIO.url}/servicios/` },
+      { '@type': 'ListItem', position: 3, name: s.nombre, item: url },
+    ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })),
+    mainEntity: todas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })),
   },
 ];
 ---
-<Base titulo={s.nombre} descripcion={descripcion} esquema={esquema}>
+<Base titulo={s.nombre} tituloSeo={s.tituloSeo} descripcion={descripcion} esquema={esquema}>
   <section class="heroe heroe--servicio">
     <div class="envoltura heroe-rejilla">
       <div>
@@ -71,6 +102,6 @@ const esquema = [
     </div>
   </section>
 
-  <Faq preguntas={preguntas} />
+  <Faq preguntas={todas} />
   <Llamada asunto={`Información: ${s.nombre}`} />
 </Base>

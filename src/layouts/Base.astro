@@ -1,11 +1,13 @@
 ---
 import '../estilos/global.css';
 import Logo from '../components/Logo.astro';
-import { SITIO, MENU, correoCon } from '../datos/sitio';
+import { SITIO, MENU, ZONAS, correoCon } from '../datos/sitio';
 import { SERVICIOS } from '../datos/servicios';
 
 interface Props {
   titulo: string;
+  /** <title> completo para buscadores, si no vale «titulo · Xatu Labs». */
+  tituloSeo?: string;
   descripcion: string;
   /** Demos y borradores: fuera de buscadores y del sitemap. */
   noindex?: boolean;
@@ -13,10 +15,10 @@ interface Props {
   esquema?: object[];
   claseMain?: string;
 }
-const { titulo, descripcion, noindex = false, esquema = [], claseMain } = Astro.props;
+const { titulo, tituloSeo, descripcion, noindex = false, esquema = [], claseMain } = Astro.props;
 const ruta = Astro.url.pathname;
 const canonica = new URL(ruta, SITIO.url).href;
-const tituloCompleto = ruta === '/' ? titulo : `${titulo} · ${SITIO.nombre}`;
+const tituloCompleto = tituloSeo ?? (ruta === '/' ? titulo : `${titulo} · ${SITIO.nombre}`);
 
 const organizacion = {
   '@context': 'https://schema.org',
@@ -28,11 +30,30 @@ const organizacion = {
   telephone: '+34 611 80 21 98',
   logo: `${SITIO.url}/assets/icono-180.png`,
   image: `${SITIO.url}/assets/og.png`,
-  description: 'Presencia digital y captación de clientes para negocios: páginas web, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, tótems de reseñas, tiendas online y apps.',
+  description: 'Presencia digital y captación de clientes para negocios de Asturias: páginas web, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, tótems de reseñas, tiendas online y apps.',
+  slogan: 'Webs, cartas digitales, reseñas y apps para los negocios de Asturias',
   address: { '@type': 'PostalAddress', addressLocality: SITIO.ciudad, addressRegion: SITIO.region, addressCountry: 'ES' },
-  areaServed: { '@type': 'AdministrativeArea', name: SITIO.region },
+  areaServed: [
+    { '@type': 'AdministrativeArea', name: SITIO.region },
+    ...ZONAS.map((z) => ({ '@type': 'City', name: z })),
+  ],
+  priceRange: '29 € – 2.900 € + IVA',
+  currenciesAccepted: 'EUR',
+  knowsAbout: ['diseño web', 'SEO local', 'GEO (optimización para asistentes de IA)', 'Perfil de Empresa de Google',
+    'carta digital con QR y NFC', 'reseñas de Google', 'tiendas online', 'apps Android'],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+34 611 80 21 98', email: SITIO.correo,
+    areaServed: 'ES', availableLanguage: ['es'] },
 };
-const datos = [organizacion, ...esquema];
+const sitioWeb = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITIO.url}/#web`,
+  name: SITIO.nombre,
+  url: `${SITIO.url}/`,
+  inLanguage: 'es-ES',
+  publisher: { '@id': `${SITIO.url}/#xatulabs` },
+};
+const datos = [organizacion, ...(ruta === '/' ? [sitioWeb] : []), ...esquema];
 const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWith(href));
 ---
 <!DOCTYPE html>
@@ -42,7 +63,7 @@ const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWi
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tituloCompleto}</title>
 <meta name="description" content={descripcion}>
-{noindex ? <meta name="robots" content="noindex, nofollow"> : <link rel="canonical" href={canonica}>}
+{noindex ? <meta name="robots" content="noindex, nofollow"> : <><link rel="canonical" href={canonica}><meta name="robots" content="max-image-preview:large"></>}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icono-180.png">
 <link rel="preload" href="/assets/fuentes/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,7 +75,11 @@ const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWi
 <meta property="og:description" content={descripcion}>
 <meta property="og:url" content={canonica}>
 <meta property="og:image" content={`${SITIO.url}/assets/og.png`}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xatu Labs: webs, cartas digitales, tótems de reseñas y apps para los negocios de Asturias">
 <meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 {!noindex && <script type="application/ld+json" set:html={JSON.stringify(datos.length === 1 ? datos[0] : datos)} />}
 </head>
 <body>

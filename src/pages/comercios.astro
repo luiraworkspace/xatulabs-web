@@ -10,12 +10,13 @@ import { servicio } from '../datos/servicios';
 import { correoCon } from '../datos/sitio';
 const lista = ['paginas-web', 'tiendas-online', 'ficha-de-google', 'seo-y-geo', 'totem-resenas'].map(servicio);
 const preguntas = [
+  { p: '¿Cuánto cuesta el paquete para comercios?', r: 'Web, ficha de Google, SEO y GEO y un tótem de reseñas: desde 890 € + IVA, una vez; por separado serían 1.079 €. La tienda online va aparte, desde 1.490 € + IVA.' },
   { p: '¿Por dónde empiezo si no tengo nada?', r: 'Por la ficha de Google: es gratis tenerla, es lo primero que ve la gente y se nota enseguida. Después, la web.' },
   { p: '¿Necesito tienda online?', r: 'Solo si tiene sentido vender lo tuyo por internet. Si no, una buena web con el catálogo y la opción de reservar suele bastar.' },
 ];
 const esquema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }];
 ---
-<Base titulo="Para tiendas y negocios de barrio" descripcion="Web, tienda online, ficha de Google, SEO y GEO y tótem de reseñas para tiendas y negocios de Asturias." esquema={esquema}>
+<Base titulo="Para tiendas y negocios de barrio" tituloSeo="Web, tienda online y SEO para comercios de Asturias · Xatu Labs" descripcion="Web, tienda online, ficha de Google, SEO y GEO y tótem de reseñas para tiendas y negocios de barrio de Asturias. Paquete desde 890 € + IVA." esquema={esquema}>
   <section class="heroe">
     <div class="envoltura heroe-rejilla">
       <div>

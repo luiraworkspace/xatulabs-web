@@ -1,26 +1,42 @@
-// Resumen de la web para asistentes de IA (GEO), en el formato de llmstxt.org.
+// Resumen de la web para asistentes de IA (GEO), en el formato de llmstxt.org: quién, qué, dónde, cuánto y cómo
+// contactar, con datos concretos que se puedan citar. Los precios salen de datos/servicios.ts, como en la web.
 import type { APIRoute } from 'astro';
-import { SITIO } from '../datos/sitio';
+import { SITIO, ZONAS } from '../datos/sitio';
 import { SERVICIOS } from '../datos/servicios';
 
 export const GET: APIRoute = () => {
-  const servicios = SERVICIOS.map((s) => `- [${s.nombre}](${SITIO.url}/servicios/${s.slug}/): ${s.resumen}`).join('\n');
+  const periodo = (c: string) => (c === 'suscripcion' ? 'al mes' : 'una vez');
+  const servicios = SERVICIOS.map((s) =>
+    `- [${s.nombre}](${SITIO.url}/servicios/${s.slug}/): ${s.resumen} Desde ${s.importe} + IVA, ${periodo(s.cobro)}. ${s.notaPrecio}`,
+  ).join('\n');
   const texto = `# Xatu Labs
 
-> Xatu Labs, de ${SITIO.ciudad} (${SITIO.region}), ayuda a bares, restaurantes y comercios a conseguir clientes con lo digital: páginas web, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, servilleteros con QR, tótems de reseñas personalizados (madera y metacrilato con el logo del negocio), tiendas online y apps. Contacto: ${SITIO.correo} o ${SITIO.telefono}.
+> Xatu Labs es una marca de ${SITIO.ciudad} (${SITIO.region}, España) que ayuda a bares, restaurantes, sidrerías y comercios a conseguir clientes con lo digital: páginas web, SEO y GEO, ficha de Google (Perfil de Empresa), cartas digitales con QR y NFC, servilleteros con la carta y la imagen del local, tótems de reseñas personalizados (madera y metacrilato con el logo del negocio), tiendas online y apps para Android.
 
-## Soluciones por sector
+- Dónde: ${SITIO.ciudad}. Trabaja con negocios de toda ${SITIO.region} (${ZONAS.join(', ')}), en persona o en remoto.
+- Contacto: ${SITIO.correo} · ${SITIO.telefono} · ${SITIO.url}/contacto/
+- Precios publicados en la web, todos «desde» y sin IVA. Tras la primera conversación se da un precio cerrado por escrito.
+- El dominio va a nombre del cliente, no de Xatu Labs.
 
-- [Hostelería](${SITIO.url}/hosteleria/): carta digital QR y NFC, servilleteros con QR, tótem de reseñas, web y ficha de Google.
-- [Comercios](${SITIO.url}/comercios/): web, tienda online, ficha de Google, SEO y GEO y tótem de reseñas.
-
-## Servicios
+## Servicios y precios
 
 ${servicios}
 
+## Paquetes por sector
+
+- [Hostelería](${SITIO.url}/hosteleria/): web, ficha de Google y un tótem de reseñas, desde 690 € + IVA, una vez (por separado, 789 €). La carta digital va aparte, desde 29 € + IVA al mes. Para bares, restaurantes y sidrerías.
+- [Comercios](${SITIO.url}/comercios/): web, ficha de Google, SEO y GEO y un tótem de reseñas, desde 890 € + IVA, una vez (por separado, 1.079 €). La tienda online va aparte.
+
+## Datos útiles
+
+- Carta digital: el cliente escanea el QR o acerca el móvil al NFC y la ve en el navegador, sin descargar ninguna app. Lleva la imagen del local, fotos, iconos de alérgenos con un filtro para ocultar platos y varios idiomas. El propio restaurante cambia platos y precios al momento.
+- Tótem de reseñas: cada uno se hace a medida (peana de madera y placa de metacrilato con el logo del negocio). Al acercar el móvil o escanear el QR se abre directamente la pantalla para dejar una reseña en Google. Pago único, sin cuotas.
+- GEO: preparar el negocio para que lo citen los asistentes de IA (ChatGPT, Gemini, el modo IA de Google), además de salir en Google (SEO).
+
 ## Más
 
-- [Productos propios](${SITIO.url}/productos/): Apuntaxi (cuaderno de carreras de taxi) y Bulo (juego satírico).
+- [Todos los servicios](${SITIO.url}/servicios/)
+- [Productos propios](${SITIO.url}/productos/): Apuntaxi (cuaderno de carreras para taxistas, Android) y Bulo (juego de estrategia satírico, Android).
 - [Quiénes somos](${SITIO.url}/sobre-nosotros/)
 - [Contacto](${SITIO.url}/contacto/)
 `;

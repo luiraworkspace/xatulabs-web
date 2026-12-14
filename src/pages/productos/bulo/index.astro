@@ -1,7 +1,19 @@
 ---
 import Base from '../../../layouts/Base.astro';
+const esquema = [{
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Bulo',
+  operatingSystem: 'Android',
+  applicationCategory: 'GameApplication',
+  inLanguage: 'es',
+  description: 'Juego de estrategia satírico: diriges una granja de bots que intenta colar un bulo absurdo en toda España.',
+  image: 'https://xatulabs.es/assets/bulo/escena.webp',
+  url: 'https://xatulabs.es/productos/bulo/',
+  publisher: { '@id': 'https://xatulabs.es/#xatulabs' },
+}];
 ---
-<Base titulo="Bulo · Juego para Android" descripcion="Bulo, un juego de estrategia satírico para Android: diriges una granja de bots que intenta colar un bulo absurdo en toda España." claseMain="documento">
+<Base titulo="Bulo · Juego para Android" descripcion="Bulo, un juego de estrategia satírico para Android: diriges una granja de bots que intenta colar un bulo absurdo en toda España." claseMain="documento" esquema={esquema}>
   <div class="envoltura">
     <div class="juego juego--cabecera">
       <img src="/assets/bulo/escena.webp" width="900" height="310" alt="Cuatro líderes políticos de caricatura señalan y dan órdenes a un hacker que teclea en su portátil">

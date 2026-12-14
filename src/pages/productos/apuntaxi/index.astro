@@ -1,7 +1,19 @@
 ---
 import Base from '../../../layouts/Base.astro';
+const esquema = [{
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Apuntaxi',
+  operatingSystem: 'Android',
+  applicationCategory: 'BusinessApplication',
+  inLanguage: 'es',
+  description: 'Cuaderno de carreras para taxistas: apunta cada carrera en un toque, con turnos, propinas y resúmenes. Sin cuentas ni anuncios.',
+  image: 'https://xatulabs.es/assets/apuntaxi/icono.webp',
+  url: 'https://xatulabs.es/productos/apuntaxi/',
+  publisher: { '@id': 'https://xatulabs.es/#xatulabs' },
+}];
 ---
-<Base titulo="Apuntaxi · Cuaderno de carreras de taxi" descripcion="Apuntaxi, app para Android para taxistas: apunta cada carrera en un toque, con turnos, propinas y resúmenes. Sin cuentas ni anuncios." claseMain="documento">
+<Base titulo="Apuntaxi · Cuaderno de carreras de taxi" descripcion="Apuntaxi, app para Android para taxistas: apunta cada carrera en un toque, con turnos, propinas y resúmenes. Sin cuentas ni anuncios." claseMain="documento" esquema={esquema}>
   <div class="envoltura">
     <article class="app">
       <img src="/assets/apuntaxi/icono.webp" width="256" height="256" alt="Icono de Apuntaxi: un taxi amarillo">

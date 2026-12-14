@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import XatuAsoma from '../components/XatuAsoma.astro';
-import { SITIO, correoCon } from '../datos/sitio';
+import { SITIO, ZONAS, correoCon } from '../datos/sitio';
 ---
-<Base titulo="Contacto" descripcion="Llama o escribe a Xatu Labs (611 80 21 98): cuéntanos qué negocio tienes y te contestamos con una propuesta clara. Oviedo, Asturias.">
+<Base titulo="Contacto" tituloSeo="Contacto · Xatu Labs, Oviedo (Asturias)" descripcion="Llama o escribe a Xatu Labs (611 80 21 98): cuéntanos qué negocio tienes y te contestamos con una propuesta clara. Oviedo, Asturias.">
   <section class="heroe">
     <div class="envoltura dos">
       <div>
@@ -25,6 +25,12 @@ import { SITIO, correoCon } from '../datos/sitio';
           <li><Icono nombre="check" clase="icono icono--check" />Cómo prefieres que te contactemos.</li>
         </ul>
       </div>
+    </div>
+  </section>
+  <section class="seccion seccion--papel2" aria-labelledby="titulo-zona">
+    <div class="envoltura">
+      <h2 id="titulo-zona">Dónde trabajamos</h2>
+      <p class="entradilla">Estamos en {SITIO.ciudad} y trabajamos con negocios de toda {SITIO.region}: {ZONAS.slice(1, -1).join(', ')} y {ZONAS.at(-1)}, y donde haga falta. Si estás cerca, vamos a verte; si no, lo hablamos por teléfono o videollamada.</p>
     </div>
   </section>
 </Base>

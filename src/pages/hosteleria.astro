@@ -12,13 +12,14 @@ import { servicio } from '../datos/servicios';
 import { correoCon } from '../datos/sitio';
 const lista = ['carta-digital', 'totem-resenas', 'paginas-web', 'ficha-de-google'].map(servicio);
 const preguntas = [
+  { p: '¿Cuánto cuesta todo junto?', r: 'El paquete de hostelería (web, ficha de Google y un tótem de reseñas) cuesta desde 690 € + IVA, una vez; por separado serían 789 €. La carta digital va aparte: desde 29 € + IVA al mes, con un alta de 99 €.' },
   { p: '¿Tengo que contratarlo todo?', r: 'No. Cada pieza funciona sola. Juntas funcionan mejor, y por eso las ofrecemos también en paquete.' },
   { p: '¿Sirve para un bar pequeño?', r: 'Sí. Para un bar con diez mesas, una carta en el móvil y un tótem en la barra ya se notan.' },
   { p: '¿Quién cambia la carta cuando cambia el menú?', r: 'Tú, desde tu cuenta y en un minuto. Si un día no puedes, nos lo pides.' },
 ];
 const esquema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.p, acceptedAnswer: { '@type': 'Answer', text: x.r } })) }];
 ---
-<Base titulo="Para bares, restaurantes y sidrerías" descripcion="Carta digital con QR y NFC, servilleteros con QR, tótem de reseñas, web y ficha de Google para bares, restaurantes y sidrerías de Asturias." esquema={esquema}>
+<Base titulo="Para bares, restaurantes y sidrerías" tituloSeo="Webs y cartas QR para la hostelería de Asturias · Xatu Labs" descripcion="Carta digital con QR y NFC, servilleteros, tótem de reseñas, web y ficha de Google para bares, restaurantes y sidrerías de Asturias. Paquete desde 690 €." esquema={esquema}>
   <section class="heroe">
     <div class="envoltura heroe-rejilla">
       <div>
