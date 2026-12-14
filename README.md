@@ -46,8 +46,9 @@ python scripts/comprobar.py --publicar    # lo mismo, y cualquier TODO que quede
 - SEO y GEO: títulos con lugar y precio, FAQ con la pregunta del precio, datos estructurados (Offer,
   BreadcrumbList, FAQPage, WebSite, SoftwareApplication), `llms.txt` y clave de IndexNow
   (`public/e347a85bfb2c3cc10c251fd3661f4d07.txt`: tras publicar cambios grandes, se mandan las URL del sitemap a
-  `https://api.indexnow.org/indexnow`). Falta lo que va fuera de la web: Search Console, Bing Webmaster Tools,
-  Perfil de Empresa de Google de Xatu Labs y directorios.
+  `https://api.indexnow.org/indexnow`). Search Console (propiedad de dominio, TXT en DonDominio) y Bing Webmaster Tools
+  (meta `msvalidate.01` en la portada: no quitarla) verificados con sitemap el 14-dic-2026. Falta el Perfil de
+  Empresa de Google de Xatu Labs y los directorios.
 - Pendiente: seguridad (repaso), `app-ads.txt` cuando exista la cuenta de AdMob, y llevar la privacidad de
   Apuntaxi a `/productos/apuntaxi/privacidad/`.
 - Este repo es público: aquí solo entra lo que puede leer cualquiera.
