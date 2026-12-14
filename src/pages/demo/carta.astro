@@ -2,7 +2,8 @@
 // Demo de la carta digital: un restaurante inventado («Casa Xatu») para enseñar cómo se vería y se usaría. Va
 // suelta, sin cabecera de la web, porque es lo que vería el cliente del restaurante al escanear el QR.
 // Fuera de buscadores (noindex): no es un restaurante real.
-// Fotos: cada plato admite «foto» (ruta en public/). Mientras no haya fotos reales, sale un hueco ilustrado.
+// Fotos: cada plato admite «foto» (ruta en public/); sin foto sale un hueco ilustrado. Las de la demo son de Wikimedia
+// Commons, recortadas a cuadrado: autores y licencias en CREDITOS (se muestran al pie) y en LICENCIAS.md.
 import '../../estilos/global.css';
 
 type Alergeno = 'gluten' | 'huevo' | 'lacteos' | 'pescado' | 'moluscos' | 'frutos' | 'sulfitos' | 'carne';
@@ -21,30 +22,45 @@ interface Plato { es: string; en: string; des: string; den: string; precio: stri
 interface Seccion { id: string; es: string; en: string; tono: string; platos: Plato[] }
 const CARTA: Seccion[] = [
   { id: 'compartir', es: 'Para compartir', en: 'To share', tono: '#F3D9B8', platos: [
-    { es: 'Tortos de maíz con picadillo', en: 'Corn tortos with picadillo', des: 'Con huevo frito de corral.', den: 'With a free-range fried egg.', precio: '9,50', al: ['gluten', 'huevo', 'carne'], casa: true },
-    { es: 'Croquetas caseras de jamón', en: 'Homemade ham croquettes', des: 'Seis unidades.', den: 'Six pieces.', precio: '8,00', al: ['gluten', 'huevo', 'lacteos', 'carne'] },
-    { es: 'Tabla de quesos asturianos', en: 'Asturian cheese board', des: 'Cabrales, Afuega’l pitu y Gamonéu, con nueces.', den: 'Cabrales, Afuega’l pitu and Gamonéu, with walnuts.', precio: '14,00', al: ['lacteos', 'frutos'] },
+    { es: 'Tortos de maíz con picadillo', en: 'Corn tortos with picadillo', des: 'Con huevo frito de corral.', den: 'With a free-range fried egg.', precio: '9,50', al: ['gluten', 'huevo', 'carne'], casa: true, foto: '/assets/carta/tortos.webp' },
+    { es: 'Croquetas caseras de jamón', en: 'Homemade ham croquettes', des: 'Seis unidades.', den: 'Six pieces.', precio: '8,00', al: ['gluten', 'huevo', 'lacteos', 'carne'], foto: '/assets/carta/croquetas.webp' },
+    { es: 'Tabla de quesos asturianos', en: 'Asturian cheese board', des: 'Cabrales, Afuega’l pitu y Gamonéu, con nueces.', den: 'Cabrales, Afuega’l pitu and Gamonéu, with walnuts.', precio: '14,00', al: ['lacteos', 'frutos'], foto: '/assets/carta/quesos.webp' },
   ] },
   { id: 'platos', es: 'Platos', en: 'Mains', tono: '#E9C9A8', platos: [
-    { es: 'Fabada asturiana', en: 'Asturian bean stew', des: 'Con su compango.', den: 'With chorizo, black pudding and pork.', precio: '14,50', al: ['carne'], casa: true },
-    { es: 'Cachopo de ternera', en: 'Cachopo (breaded veal)', des: 'Relleno de jamón y queso, con patatas.', den: 'Filled with ham and cheese, with chips.', precio: '22,00', al: ['gluten', 'huevo', 'lacteos', 'carne'] },
-    { es: 'Pixín a la sidra', en: 'Monkfish in cider sauce', des: 'Con patatinas y almejas.', den: 'With baby potatoes and clams.', precio: '19,00', al: ['pescado', 'moluscos', 'sulfitos'] },
-    { es: 'Pote asturiano', en: 'Asturian cabbage stew', des: 'Solo los jueves.', den: 'Thursdays only.', precio: '12,00', al: ['carne'], agotado: true },
+    { es: 'Fabada asturiana', en: 'Asturian bean stew', des: 'Con su compango.', den: 'With chorizo, black pudding and pork.', precio: '14,50', al: ['carne'], casa: true, foto: '/assets/carta/fabada.webp' },
+    { es: 'Cachopo de ternera', en: 'Cachopo (breaded veal)', des: 'Relleno de jamón y queso, con patatas.', den: 'Filled with ham and cheese, with chips.', precio: '22,00', al: ['gluten', 'huevo', 'lacteos', 'carne'], foto: '/assets/carta/cachopo.webp' },
+    { es: 'Merluza en salsa verde', en: 'Hake in green sauce', des: 'Con almejas y perejil.', den: 'With clams and parsley.', precio: '19,00', al: ['pescado', 'moluscos', 'sulfitos'], foto: '/assets/carta/merluza.webp' },
+    { es: 'Pote asturiano', en: 'Asturian cabbage stew', des: 'Solo los jueves.', den: 'Thursdays only.', precio: '12,00', al: ['carne'], agotado: true, foto: '/assets/carta/pote.webp' },
   ] },
   { id: 'postres', es: 'Postres', en: 'Desserts', tono: '#F1E1B5', platos: [
-    { es: 'Arroz con leche requemado', en: 'Caramelised rice pudding', des: 'La receta de la güela.', den: 'Grandma’s recipe.', precio: '5,50', al: ['lacteos'], casa: true },
-    { es: 'Frixuelos con crema', en: 'Frixuelos with custard', des: 'Las filloas asturianas.', den: 'Thin Asturian crêpes.', precio: '5,50', al: ['gluten', 'huevo', 'lacteos'] },
-    { es: 'Casadielles', en: 'Casadielles', des: 'Rellenas de nuez y anís.', den: 'Pastries filled with walnut and anise.', precio: '5,00', al: ['gluten', 'frutos'] },
+    { es: 'Arroz con leche', en: 'Rice pudding', des: 'Con canela, la receta de la güela.', den: 'With cinnamon, grandma’s recipe.', precio: '5,50', al: ['lacteos'], casa: true, foto: '/assets/carta/arroz.webp' },
+    { es: 'Frixuelos con crema', en: 'Frixuelos with custard', des: 'Las filloas asturianas.', den: 'Thin Asturian crêpes.', precio: '5,50', al: ['gluten', 'huevo', 'lacteos'], foto: '/assets/carta/frixuelos.webp' },
+    { es: 'Casadielles', en: 'Casadielles', des: 'Rellenas de nuez y anís.', den: 'Pastries filled with walnut and anise.', precio: '5,00', al: ['gluten', 'frutos'], foto: '/assets/carta/casadielles.webp' },
   ] },
   { id: 'bebidas', es: 'Bebidas', en: 'Drinks', tono: '#DCE6C8', platos: [
-    { es: 'Sidra natural', en: 'Natural cider', des: 'Botella.', den: 'Bottle.', precio: '4,50', al: ['sulfitos'] },
-    { es: 'Vino de la casa', en: 'House wine', des: 'Copa.', den: 'Glass.', precio: '3,00', al: ['sulfitos'] },
-    { es: 'Agua mineral', en: 'Still water', des: '50 cl.', den: '50 cl.', precio: '2,00', al: [] },
+    { es: 'Sidra natural', en: 'Natural cider', des: 'Botella.', den: 'Bottle.', precio: '4,50', al: ['sulfitos'], foto: '/assets/carta/sidra.webp' },
+    { es: 'Vino de la casa', en: 'House wine', des: 'Copa.', den: 'Glass.', precio: '3,00', al: ['sulfitos'], foto: '/assets/carta/vino.webp' },
+    { es: 'Agua mineral', en: 'Still water', des: '50 cl.', den: '50 cl.', precio: '2,00', al: [], foto: '/assets/carta/agua.webp' },
   ] },
 ];
+const CREDITOS = [
+  { plato: "Tortos", archivo: "TortosAsturianos.jpg", autor: "Benitoypepe", licencia: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { plato: "Croquetas", archivo: "Croquetas de jamón - lacestabar.jpg", autor: "La Cesta Bar Restaurante", licencia: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+  { plato: "Quesos", archivo: "Variedaes-afuega.jpg", autor: "Denissf", licencia: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { plato: "Fabada", archivo: "Fabada asturiana en Tielve (cropped).jpg", autor: "Txo", licencia: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { plato: "Cachopo", archivo: "Cachopo time.jpg", autor: "Jorge Corcuera", licencia: "CC BY-SA 2.0", url: "https://creativecommons.org/licenses/by-sa/2.0/" },
+  { plato: "Merluza", archivo: "Hernani - Sidra y merluza en salsa verde.jpg", autor: "Zarateman", licencia: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  { plato: "Pote", archivo: "Pote asturiano - 34.jpg", autor: "jlastras", licencia: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+  { plato: "Arroz con leche", archivo: "Arroz con leche espolvoreado con canela molida.jpg", autor: "Juan Emilio Prades Bel", licencia: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { plato: "Frixuelos", archivo: "Frixuelos.jpg", autor: "Luis Lafuente Agudín (Amasuela)", licencia: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  { plato: "Casadielles", archivo: "Casadielles 3.jpg", autor: "Luis Lafuente Agudín (Amasuela)", licencia: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+  { plato: "Sidra", archivo: "Sidreria2.jpg", autor: "frameshift77", licencia: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+  { plato: "Vino", archivo: "Museo3 vivancos briones lou.jpg", autor: "Nicolás Pérez", licencia: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { plato: "Agua", archivo: "Glass of water ouside.jpg", autor: "Kurt Kaiser", licencia: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
+];
 const UI = {
-  es: { sub: 'Sidrería tradicional', filtro: 'Ocultar platos con:', agotado: 'Agotado hoy', casa: 'De la casa', aviso: 'Precios con IVA incluido. Si tienes alguna alergia, díselo al camarero.', vacio: 'No hay platos de esta sección sin eso.', pie: 'Carta de demostración hecha por Xatu Labs', demo: 'Demostración · restaurante inventado', foto: 'Foto del plato' },
-  en: { sub: 'Cider house', filtro: 'Hide dishes with:', agotado: 'Sold out today', casa: 'House special', aviso: 'Prices include VAT. Please tell our staff about any allergy.', vacio: 'No dishes in this section without that.', pie: 'Demo menu made by Xatu Labs', demo: 'Demo · made-up restaurant', foto: 'Dish photo' },
+  es: { sub: 'Sidrería tradicional', filtro: 'Ocultar platos con:', agotado: 'Agotado hoy', casa: 'De la casa', aviso: 'Precios con IVA incluido. Si tienes alguna alergia, díselo al camarero.', vacio: 'No hay platos de esta sección sin eso.', pie: 'Carta de demostración hecha por Xatu Labs', demo: 'Demostración · restaurante inventado', foto: 'Foto del plato', creditos: 'Fotos de Wikimedia Commons, recortadas' },
+  en: { sub: 'Cider house', filtro: 'Hide dishes with:', agotado: 'Sold out today', casa: 'House special', aviso: 'Prices include VAT. Please tell our staff about any allergy.', vacio: 'No dishes in this section without that.', pie: 'Demo menu made by Xatu Labs', demo: 'Demo · made-up restaurant', foto: 'Dish photo', creditos: 'Photos from Wikimedia Commons, cropped' },
 };
 ---
 <!DOCTYPE html>
@@ -124,6 +140,14 @@ const UI = {
 </main>
 <footer class="carta-pie">
   <a href="/servicios/carta-digital/" target="_top" data-ui="pie">{UI.es.pie}</a>
+  <details class="carta-creditos">
+    <summary data-ui="creditos">{UI.es.creditos}</summary>
+    <ul>
+      {CREDITOS.map((c) => (
+        <li>{c.plato}: <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.archivo.replaceAll(' ', '_'))}`} target="_blank" rel="noopener">{c.autor}</a>, <a href={c.url} target="_blank" rel="noopener">{c.licencia}</a></li>
+      ))}
+    </ul>
+  </details>
 </footer>
 <p class="carta-demo" data-ui="demo">{UI.es.demo}</p>
 
@@ -204,6 +228,10 @@ const UI = {
   .carta-aviso{font-size:.8rem;color:var(--gris);margin-top:1.25rem}
   .carta-pie{text-align:center;padding:1rem 1rem 1.5rem;font-size:.82rem}
   .carta-pie a{color:var(--verde);font-weight:600}
+  .carta-creditos{margin-top:.8rem;color:#4A4A55;font-size:.75rem}
+  .carta-creditos summary{cursor:pointer}
+  .carta-creditos ul{list-style:none;margin:.5rem 0 0;padding:0;line-height:1.6}
+  .carta-creditos a{font-weight:400}
 </style>
 </body>
 </html>

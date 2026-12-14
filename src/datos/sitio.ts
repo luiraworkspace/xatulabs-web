@@ -4,6 +4,8 @@ export const SITIO = {
   nombre: 'Xatu Labs',
   url: 'https://xatulabs.es',
   correo: 'hola@xatulabs.es',
+  telefono: '611 80 21 98',
+  telefonoEnlace: 'tel:+34611802198',
   ciudad: 'Oviedo',
   region: 'Asturias',
 };

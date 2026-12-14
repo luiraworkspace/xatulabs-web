@@ -25,6 +25,7 @@ const organizacion = {
   name: SITIO.nombre,
   url: `${SITIO.url}/`,
   email: SITIO.correo,
+  telephone: '+34 611 80 21 98',
   logo: `${SITIO.url}/assets/icono-180.png`,
   image: `${SITIO.url}/assets/og.png`,
   description: 'Presencia digital y captación de clientes para negocios: páginas web, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, tótems de reseñas, tiendas online y apps.',
@@ -85,7 +86,7 @@ const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWi
       <a class="marca marca--pie" href="/"><Logo cabeza="#F7F2E8" />Xatu Labs</a>
       <p class="nota">fechu n’Asturies</p>
       <p>Webs, cartas digitales, reseñas y apps para negocios de {SITIO.region}.</p>
-      <p><a href={correoCon('Quiero información')}>{SITIO.correo}</a></p>
+      <p><a href={correoCon('Quiero información')}>{SITIO.correo}</a><br><a href={SITIO.telefonoEnlace}>{SITIO.telefono}</a></p>
     </div>
     <nav aria-label="Servicios">
       <p class="pie-titulo">Servicios</p>
