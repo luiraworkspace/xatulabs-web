@@ -31,6 +31,7 @@ DIST = RAIZ / 'dist'
 PUBLICAS = ['/', '/hosteleria/', '/comercios/', '/servicios/', '/servicios/carta-digital/', '/servicios/totem-resenas/',
             '/servicios/paginas-web/', '/servicios/tiendas-online/', '/servicios/seo-y-geo/',
             '/servicios/ficha-de-google/', '/servicios/apps-y-juegos/', '/productos/', '/productos/apuntaxi/',
+            '/productos/apuntaxi/privacidad/',
             '/productos/bulo/', '/sobre-nosotros/', '/contacto/', '/aviso-legal/', '/privacidad/']
 # Borradores: noindex, fuera del sitemap y sin enlace desde las páginas públicas.
 BORRADORES = ['/productos/bulo/privacidad/']

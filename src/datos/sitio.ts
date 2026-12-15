@@ -52,6 +52,7 @@ export const PUBLICAS = [
   '/servicios/apps-y-juegos/',
   '/productos/',
   '/productos/apuntaxi/',
+  '/productos/apuntaxi/privacidad/',
   '/productos/bulo/',
   '/sobre-nosotros/',
   '/contacto/',
