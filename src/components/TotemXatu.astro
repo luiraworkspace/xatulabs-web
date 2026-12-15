@@ -1,0 +1,190 @@
+---
+// Tótem de reseñas dibujado en SVG: placa de metacrilato recortada con la silueta del ternero de Xatu Labs (logo
+// impreso, ojos y orificios de la nariz en metacrilato transparente) y peana de madera con el QR y el NFC grabados.
+// El QR es real (se genera al compilar) y lleva a `url`. Sin imágenes ni servicios externos.
+import QRCode from 'qrcode';
+interface Props { url: string }
+const { url } = Astro.props;
+
+// --- QR grabado en la peana ---
+const qr = QRCode.create(url, { errorCorrectionLevel: 'M' });
+const n = qr.modules.size;
+const QR_LADO = 66; // unidades del viewBox, sin contar el margen
+const QR_X = 24;
+const QR_Y = 299;
+const m = QR_LADO / n;
+let modulos = '';
+for (let f = 0; f < n; f++) {
+  for (let c = 0; c < n; c++) {
+    if (qr.modules.get(f, c)) modulos += `M${(QR_X + c * m).toFixed(3)} ${(QR_Y + f * m).toFixed(3)}h${m.toFixed(3)}v${m.toFixed(3)}h-${m.toFixed(3)}z`;
+  }
+}
+
+// --- Silueta del logo (mismas formas que components/Logo.astro, en unidades de 128) ---
+const CABEZA_FUERA = 'M34 38 C24 23 10 26 3 19 Q0 57 29 60 C29 70 27 81 30 92 Q33 105 45 107 H83 Q96 105 98 92 C100 82 99 72 99 60 C116 61 125 50 126 32 C115 36 105 29 94 42 Q90 32 79 27 Q85 24 86 15 Q80 19 73 18 Q79 13 77 5 C64 14 48 3 34 38 Z';
+const CABEZA = `${CABEZA_FUERA} M12 32 Q25 35 29 51 Q17 45 12 32 Z M101 52 Q106 42 117 42 Q112 51 101 52 Z M37 50 H52 V57 C52 69 37 69 37 57 Z M76 50 H91 V57 C91 69 76 69 76 57 Z`;
+const HOCICO_FUERA = 'M64 72 C89 72 101 81 101 97 C101 113 88 122 64 122 C40 122 27 113 27 97 C27 81 39 72 64 72 Z';
+const HOCICO = `${HOCICO_FUERA} M40 94 C40 84 54 85 56 98 C58 110 40 104 40 94 Z M88 94 C88 84 74 85 72 98 C70 110 88 104 88 94 Z`;
+// El logo va a escala 2 y centrado: x 21..279; el hocico acaba en y 250 y la pestaña entra en la ranura (y 263).
+const LOGO = 'translate(21 6) scale(2)';
+const estrella = (cx: number, cy: number, r: number) => {
+  const p: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 ? r * 0.45 : r;
+    p.push(`${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`);
+  }
+  return p.join(' ');
+};
+const estrellas = [0, 1, 2, 3, 4].map((i) => estrella(46 + i * 9, 42.5, 3.9));
+---
+<svg class="totem-svg" viewBox="0 0 300 400" aria-hidden="true">
+  <defs>
+    <!-- Veta de la madera: ruido estirado en horizontal pasado a tonos de roble -->
+    <filter id="tx-madera" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0055 0.16" numOctaves="4" seed="11" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.62 0.80 0.70 0.84 0.66 0.79" />
+        <feFuncG type="table" tableValues="0.40 0.56 0.47 0.60 0.43 0.55" />
+        <feFuncB type="table" tableValues="0.22 0.33 0.26 0.37 0.23 0.32" />
+      </feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in" />
+    </filter>
+    <!-- Grabado láser: quemado oscuro con un leve halo -->
+    <filter id="tx-grabado" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.6" result="halo" />
+      <feFlood flood-color="#5a3415" flood-opacity="0.45" />
+      <feComposite in2="halo" operator="in" result="sombra" />
+      <feOffset in="SourceAlpha" dy="0.5" result="abajo" />
+      <feFlood flood-color="#ffe2b8" flood-opacity="0.35" />
+      <feComposite in2="abajo" operator="in" result="luz" />
+      <feMerge><feMergeNode in="luz" /><feMergeNode in="sombra" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="tx-difuso" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
+    <filter id="tx-difuso-leve" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="1.6" /></filter>
+
+    <!-- Forma del metacrilato: silueta del logo con un margen transparente (el trazo) y pestaña para la ranura.
+         Se pinta con currentColor: cada <use> le da su color. -->
+    <g id="tx-acrilico" fill="currentColor" stroke="currentColor">
+      <g transform={LOGO} stroke-linejoin="round" stroke-width="6">
+        <path d={CABEZA_FUERA} />
+        <path d={HOCICO_FUERA} />
+      </g>
+      <rect x="92" y="236" width="116" height="27" rx="3" stroke="none" />
+    </g>
+    <mask id="tx-mascara" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><use href="#tx-acrilico" color="#fff" /></mask>
+    <!-- Bisel: el contorno de la forma (la forma menos ella misma encogida) en blanco -->
+    <filter id="tx-bisel" x="-2%" y="-2%" width="104%" height="104%">
+      <feMorphology in="SourceAlpha" operator="erode" radius="1.3" result="dentro" />
+      <feComposite in="SourceAlpha" in2="dentro" operator="out" result="borde" />
+      <feFlood flood-color="#fff" flood-opacity=".95" />
+      <feComposite in2="borde" operator="in" />
+    </filter>
+    <filter id="tx-canto" x="-2%" y="-2%" width="104%" height="104%">
+      <feMorphology in="SourceAlpha" operator="erode" radius="1" result="dentro" />
+      <feComposite in="SourceAlpha" in2="dentro" operator="out" result="borde" />
+      <feFlood flood-color="#6fa9ab" flood-opacity=".8" />
+      <feComposite in2="borde" operator="in" result="linea" />
+      <feFlood flood-color="#c4e4e3" flood-opacity=".5" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="linea" /></feMerge>
+    </filter>
+
+    <linearGradient id="tx-cristal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55" />
+      <stop offset=".45" stop-color="#e6f3f4" stop-opacity=".22" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".4" />
+    </linearGradient>
+    <linearGradient id="tx-reflejo" x1="0" y1="0" x2="1" y2="0" gradientTransform="rotate(25 .5 .5)">
+      <stop offset=".28" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".36" stop-color="#fff" stop-opacity=".55" />
+      <stop offset=".42" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".6" stop-color="#fff" stop-opacity="0" />
+      <stop offset=".64" stop-color="#fff" stop-opacity=".28" />
+      <stop offset=".67" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="tx-cara" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3de" stop-opacity=".25" />
+      <stop offset=".18" stop-color="#000" stop-opacity="0" />
+      <stop offset=".8" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#2a1405" stop-opacity=".35" />
+    </linearGradient>
+    <linearGradient id="tx-lados" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a1405" stop-opacity=".28" />
+      <stop offset=".12" stop-color="#000" stop-opacity="0" />
+      <stop offset=".88" stop-color="#000" stop-opacity="0" />
+      <stop offset="1" stop-color="#2a1405" stop-opacity=".32" />
+    </linearGradient>
+    <linearGradient id="tx-tapa" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0d6" stop-opacity=".35" />
+      <stop offset="1" stop-color="#fff0d6" stop-opacity=".05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sombra de todo el tótem sobre la mesa -->
+  <ellipse cx="152" cy="388" rx="142" ry="9" fill="#1a1a22" opacity=".28" filter="url(#tx-difuso)" />
+
+  <!-- Peana: tapa (vista un poco desde arriba) -->
+  <g>
+    <path d="M24 252 H276 L292 280 H8 Z" fill="#c58a52" filter="url(#tx-madera)" />
+    <path d="M24 252 H276 L292 280 H8 Z" fill="url(#tx-tapa)" />
+    <path d="M24 252.6 H276" stroke="#fff3dc" stroke-opacity=".55" stroke-width="1.2" />
+    <!-- Sombra de la placa sobre la tapa -->
+    <ellipse cx="150" cy="270" rx="118" ry="5" fill="#2a1405" opacity=".35" filter="url(#tx-difuso-leve)" />
+    <!-- Ranura -->
+    <rect x="40" y="260.5" width="220" height="5" rx="2.5" fill="#3b210c" />
+    <rect x="40" y="264.6" width="220" height="1" rx=".5" fill="#ffe3bf" opacity=".45" />
+  </g>
+
+  <!-- Placa de metacrilato -->
+  <g class="totem-placa-svg">
+    <!-- Canto (grosor): la misma forma desplazada, con el tono verdoso del metacrilato -->
+    <use href="#tx-acrilico" transform="translate(3.2 -2.4)" color="#000" filter="url(#tx-canto)" />
+    <!-- Cara delantera -->
+    <g mask="url(#tx-mascara)">
+      <rect x="0" y="0" width="300" height="270" fill="url(#tx-cristal)" />
+      <!-- Impresión UV del logo; ojos, orejas por dentro y nariz quedan transparentes -->
+      <g transform={LOGO}>
+        <path d={CABEZA} fill="#1A1A22" fill-rule="evenodd" />
+        <path d={HOCICO} fill="#FF5B1F" fill-rule="evenodd" />
+        {estrellas.map((p) => <polygon points={p} fill="#FFB52E" />)}
+        <!-- Brillo húmedo del hocico -->
+        <ellipse cx="54" cy="79" rx="12" ry="3" fill="#fff" opacity=".22" />
+      </g>
+      <!-- Reflejos del metacrilato (se mueven un poco con el ratón) -->
+      <rect class="totem-reflejo" x="-60" y="0" width="420" height="270" fill="url(#tx-reflejo)" />
+    </g>
+    <!-- Bisel brillante del borde -->
+    <use href="#tx-acrilico" color="#000" filter="url(#tx-bisel)" />
+  </g>
+
+  <!-- Peana: cara delantera -->
+  <g>
+    <rect x="8" y="280" width="284" height="104" rx="4" fill="#c58a52" filter="url(#tx-madera)" />
+    <rect x="8" y="280" width="284" height="104" rx="4" fill="url(#tx-cara)" />
+    <rect x="8" y="280" width="284" height="104" rx="4" fill="url(#tx-lados)" />
+    <path d="M10 280.8 H290" stroke="#fff1d6" stroke-opacity=".6" stroke-width="1.4" />
+
+    <!-- Grabados -->
+    <!-- QR: lijado más claro detrás y módulos quemados sin halo, para que se lea bien -->
+    <rect x={QR_X - 6} y={QR_Y - 6} width={QR_LADO + 12} height={QR_LADO + 12} rx="3" fill="#f6dcb6" opacity=".55" />
+    <path d={modulos} fill="#2e1807" shape-rendering="crispEdges" />
+    <g filter="url(#tx-grabado)" fill="#3a200b">
+      <g class="totem-grabado-texto" text-anchor="middle">
+        <text x="156" y="318" font-size="14.5" font-weight="800">¿Te ha gustado?</text>
+        <text x="156" y="335" font-size="11" font-weight="600">Déjanos tu reseña</text>
+        <text x="156" y="348" font-size="11" font-weight="600">en Google</text>
+        <text x="160" y="368" font-size="6.9" font-weight="700" letter-spacing=".05em">ACERCA EL MÓVIL O ESCANEA</text>
+      </g>
+      <!-- Marca del NFC (el chip va dentro de la peana, justo detrás) -->
+      <g transform="translate(250 333)" fill="none" stroke="#3a200b" stroke-linecap="round">
+        <circle r="24" stroke-width="1.6" stroke-dasharray="3 3.2" />
+        <path d="M-10 -8 a11 11 0 0 1 0 16" stroke-width="2.6" />
+        <path d="M-3.5 -13 a17.5 17.5 0 0 1 0 26" stroke-width="2.6" />
+        <path d="M3 -18 a24 24 0 0 1 0 36" stroke-width="2.6" transform="scale(.92)" />
+        <text x="0" y="37" font-size="8" font-weight="800" fill="#3a200b" stroke="none" text-anchor="middle" letter-spacing=".1em" class="totem-grabado-texto">NFC</text>
+      </g>
+    </g>
+  </g>
+</svg>

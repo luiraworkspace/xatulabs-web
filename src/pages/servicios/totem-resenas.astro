@@ -2,6 +2,7 @@
 import PaginaServicio from '../../layouts/PaginaServicio.astro';
 import Icono from '../../components/Icono.astro';
 import Qr from '../../components/Qr.astro';
+import TotemXatu from '../../components/TotemXatu.astro';
 import XatuAsoma from '../../components/XatuAsoma.astro';
 import { SITIO } from '../../datos/sitio';
 ---
@@ -25,17 +26,8 @@ import { SITIO } from '../../datos/sitio';
   ]}
 >
   <Fragment slot="visual">
-    <div class="totem" role="img" aria-label="Ilustración de un tótem de reseñas de madera y metacrilato con el logo de un restaurante, NFC y QR, al que se acerca un móvil">
-      <div class="totem-placa">
-        <div class="totem-logo" aria-hidden="true">CX</div>
-        <p class="marca-negocio">Casa Xatu</p>
-        <p class="totem-estrellas" aria-hidden="true">★★★★★</p>
-        <p class="totem-texto">¿Te ha gustado? Cuéntalo en Google</p>
-        <div class="totem-nfc"><Icono nombre="nfc" /></div>
-        <Qr url={`${SITIO.url}/servicios/totem-resenas/`} etiqueta="Código QR de ejemplo" />
-        <p class="totem-pie">Acerca el móvil o escanea</p>
-      </div>
-      <div class="totem-base"></div>
+    <div class="totem" role="img" aria-label="Ilustración de un tótem de reseñas: placa de metacrilato recortada con la forma del ternero de Xatu Labs sobre una peana de madera con el QR y el símbolo NFC grabados, a la que se acerca un móvil">
+      <TotemXatu url={`${SITIO.url}/servicios/totem-resenas/`} />
       <div class="totem-movil" aria-hidden="true"><Icono nombre="estrella" /></div>
     </div>
   </Fragment>
