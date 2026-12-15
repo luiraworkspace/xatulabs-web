@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /productos/bulo/privacidad/
+Disallow: /demo/
+
+Sitemap: https://xatulabs.es/sitemap.xml

@@ -1,0 +1,1 @@
+import{t as e}from"./xatu.CMLGxCvN.js";var t=document.querySelector(`.xatu-vivo`);t&&(matchMedia(`(prefers-reduced-motion: reduce)`).matches||t.addEventListener(`animationend`,n=>{n.target===t&&setTimeout(()=>e(t),250)},{once:!0}),t.addEventListener(`click`,()=>e(t)));
