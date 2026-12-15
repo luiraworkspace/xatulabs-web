@@ -63,6 +63,10 @@ const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWi
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{/* Solo se cargan archivos de la propia web; los style="" sueltos de algunas páginas necesitan 'unsafe-inline' en estilos.
+    La demo de la carta (src/pages/demo/carta.astro) no usa esta plantilla. */}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{tituloCompleto}</title>
 <meta name="description" content={descripcion}>
 {noindex ? <meta name="robots" content="noindex, nofollow"> : <><link rel="canonical" href={canonica}><meta name="robots" content="max-image-preview:large"></>}
