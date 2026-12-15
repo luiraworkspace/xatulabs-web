@@ -35,9 +35,10 @@ python scripts/comprobar.py --publicar    # lo mismo, y cualquier TODO que quede
   la web con ninguno.
 - `/productos/bulo/privacidad/` es borrador: `noindex`, fuera del sitemap y sin enlace desde las páginas públicas.
   `/bulo/` y `/bulo/privacidad/` redirigen a su sitio nuevo.
-- Publicar: `bash scripts/publicar.sh` compila, comprueba (`comprobar.py --publicar`) y sube `dist/` a la rama
-  `gh-pages`, que es la que sirve GitHub Pages («Deploy from a branch», `gh-pages`, `/`). Para publicar solo con
-  cada push a `main` habría que subir una acción de GitHub, y el token de `gh` necesita el permiso `workflow`.
+- Publicar: cada push a `main` publica la web solo (`.github/workflows/publicar.yml`: compila, comprueba con
+  `comprobar.py --publicar` y la sube a GitHub Pages, «Source: GitHub Actions»). Si la comprobación falla, no se
+  publica y la web sigue como estaba. `bash scripts/publicar.sh` la vuelve a publicar sin push. La rama `gh-pages`
+  ya no se usa (era la publicación a mano hasta el 15-dic-2026).
 - Precios: en `src/datos/servicios.ts` (`importe` y `notaPrecio`), de donde salen la página, sus datos
   estructurados y `llms.txt`; los paquetes, en `hosteleria.astro` y `comercios.astro` (y en `llms.txt.ts`).
   Todos + IVA, «desde»: web 590 €, SEO y GEO 290 € (seguimiento 90 €/mes), ficha de Google 120 €, carta
