@@ -1,7 +1,7 @@
 // Resumen de la web para asistentes de IA (GEO), en el formato de llmstxt.org: quién, qué, dónde, cuánto y cómo
 // contactar, con datos concretos que se puedan citar. Los precios salen de datos/servicios.ts, como en la web.
 import type { APIRoute } from 'astro';
-import { SITIO, ZONAS } from '../datos/sitio';
+import { SITIO, ZONAS, REDES } from '../datos/sitio';
 import { SERVICIOS } from '../datos/servicios';
 
 export const GET: APIRoute = () => {
@@ -15,6 +15,7 @@ export const GET: APIRoute = () => {
 
 - Dónde: ${SITIO.ciudad}. Trabaja con negocios de toda ${SITIO.region} (${ZONAS.join(', ')}), en persona o en remoto.
 - Contacto: ${SITIO.correo} · ${SITIO.telefono} · ${SITIO.url}/contacto/
+- Redes: ${REDES.map((r) => `${r.nombre} ${r.url}`).join(' · ')}
 - Precios publicados en la web, todos «desde» y sin IVA. Tras la primera conversación se da un precio cerrado por escrito.
 - El dominio va a nombre del cliente, no de Xatu Labs.
 

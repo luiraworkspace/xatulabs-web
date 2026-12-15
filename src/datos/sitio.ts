@@ -10,6 +10,17 @@ export const SITIO = {
   region: 'Asturias',
 };
 
+/** Redes con icono en la web. */
+export const REDES = [
+  { red: 'instagram', nombre: 'Instagram', url: 'https://www.instagram.com/xatulabs/' },
+] as const;
+
+/** Perfiles de Xatu Labs fuera de la web (sameAs de los datos estructurados). Ver DIRECTORIOS.md. */
+export const PERFILES = [
+  ...REDES.map((r) => r.url),
+  'https://www.cronoshare.com/croner-5674481-xatu-labs',
+];
+
 /** Dónde trabajamos en persona (el resto, en remoto). Alimenta los datos estructurados y la página de contacto. */
 export const ZONAS = ['Oviedo', 'Gijón', 'Avilés', 'Siero', 'Langreo', 'Mieres', 'Llanes', 'Villaviciosa', 'Cangas de Onís', 'Cangas del Narcea'];
 

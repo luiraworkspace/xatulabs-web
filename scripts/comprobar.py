@@ -41,7 +41,8 @@ REDIRECCIONES = {'/bulo/': '/productos/bulo/', '/bulo/privacidad/': '/productos/
 PESO_MAX = 300 * 1024
 # Salidas permitidas: correo y webs de referencia citadas en los textos legales.
 DOMINIOS_FUERA = ('docs.github.com', 'developers.google.com', 'policies.google.com', 'www.aepd.es', 'play.google.com',
-                  'luiraworkspace.github.io', 'commons.wikimedia.org', 'creativecommons.org')
+                  'luiraworkspace.github.io', 'commons.wikimedia.org', 'creativecommons.org',
+                  'www.instagram.com')
 PALETA = {'papel': '#F7F2E8', 'papel2': '#EFE7D6', 'tinta': '#1A1A22', 'gris': '#5B5B66', 'blanco': '#FFFFFF',
           'claro': '#D9D4CA', 'naranja': '#FF5B1F', 'naranja_hover': '#FF7A45', 'naranja_texto': '#B83A0B',
           'pendiente': '#FFE08A', 'chip_oscuro': '#2C2C36', 'enlace_maqueta': '#1A4FB0', 'resaltado': '#FFE9DC',

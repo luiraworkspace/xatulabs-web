@@ -317,6 +317,11 @@ dl.datos dd{margin:0}
 .pie .nota{color:var(--naranja);font-size:1.4rem}
 .marca--pie{color:var(--papel);margin-bottom:1rem}
 .marca--pie:hover{color:var(--papel)}
+.redes{list-style:none;display:flex;gap:.25rem;margin:1rem 0 0 -.5rem;padding:0}
+.redes a{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border-radius:50%;transition:transform .15s}
+.redes a:hover{transform:scale(1.1)}
+.redes svg{width:1.75rem;height:1.75rem}
+@media (prefers-reduced-motion:reduce){.redes a{transition:none}}
 .pie-legal{display:flex;gap:1rem 2rem;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #33333D;padding-top:1.5rem}
 .pie-legal nav{display:flex;gap:1.25rem;flex-wrap:wrap}
 @media (min-width:48rem){.pie-rejilla{grid-template-columns:1.4fr 1fr 1fr}}

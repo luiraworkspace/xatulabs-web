@@ -1,7 +1,8 @@
 ---
 import '../estilos/global.css';
 import Logo from '../components/Logo.astro';
-import { SITIO, MENU, ZONAS, correoCon } from '../datos/sitio';
+import RedesSociales from '../components/RedesSociales.astro';
+import { SITIO, MENU, ZONAS, PERFILES, correoCon } from '../datos/sitio';
 import { SERVICIOS } from '../datos/servicios';
 
 interface Props {
@@ -30,6 +31,7 @@ const organizacion = {
   telephone: '+34 611 80 21 98',
   logo: `${SITIO.url}/assets/icono-180.png`,
   image: `${SITIO.url}/assets/og.png`,
+  sameAs: PERFILES,
   description: 'Presencia digital y captación de clientes para negocios de Asturias: páginas web, SEO y GEO, ficha de Google, cartas digitales con QR y NFC, tótems de reseñas, tiendas online y apps.',
   slogan: 'Webs, cartas digitales, reseñas y apps para los negocios de Asturias',
   address: { '@type': 'PostalAddress', addressLocality: SITIO.ciudad, addressRegion: SITIO.region, addressCountry: 'ES' },
@@ -115,6 +117,7 @@ const activo = (href: string) => ruta === href || (href !== '/' && ruta.startsWi
       <p class="nota">fechu n’Asturies</p>
       <p>Webs, cartas digitales, reseñas y apps para negocios de {SITIO.region}.</p>
       <p><a href={correoCon('Quiero información')}>{SITIO.correo}</a><br><a href={SITIO.telefonoEnlace}>{SITIO.telefono}</a></p>
+      <RedesSociales />
     </div>
     <nav aria-label="Servicios">
       <p class="pie-titulo">Servicios</p>
