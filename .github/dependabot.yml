@@ -1,0 +1,14 @@
+# Dependabot: una vez al mes propone en un solo PR las versiones nuevas de las acciones de .github/workflows/
+# (van fijadas por commit). Los fallos de seguridad de npm los arregla aparte («Dependabot security updates»).
+# Nada se publica hasta que el PR se fusiona en main.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ['*']
+    commit-message:
+      prefix: Acciones
