@@ -24,6 +24,9 @@ export const PERFILES = [
 /** Dónde trabajamos en persona (el resto, en remoto). Alimenta los datos estructurados y la página de contacto. */
 export const ZONAS = ['Oviedo', 'Gijón', 'Avilés', 'Siero', 'Langreo', 'Mieres', 'Llanes', 'Villaviciosa', 'Cangas de Onís', 'Cangas del Narcea'];
 
+/** Demostración pública de los pedidos desde la mesa (restaurante inventado, pago simulado). */
+export const DEMO_MESA = 'https://carta-xatulabs.pages.dev/casa-xatu/m/5';
+
 /** Enlace de correo con el asunto ya puesto. */
 export function correoCon(asunto: string): string {
   return `mailto:${SITIO.correo}?subject=${encodeURIComponent(asunto)}`;
@@ -44,6 +47,7 @@ export const PUBLICAS = [
   '/comercios/',
   '/servicios/',
   '/servicios/carta-digital/',
+  '/servicios/pedidos-en-mesa/',
   '/servicios/totem-resenas/',
   '/servicios/paginas-web/',
   '/servicios/tiendas-online/',

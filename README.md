@@ -42,7 +42,8 @@ python scripts/comprobar.py --publicar    # lo mismo, y cualquier TODO que quede
 - Precios: en `src/datos/servicios.ts` (`importe` y `notaPrecio`), de donde salen la página, sus datos
   estructurados y `llms.txt`; los paquetes, en `hosteleria.astro` y `comercios.astro` (y en `llms.txt.ts`).
   Todos + IVA, «desde»: web 590 €, SEO y GEO 290 € (seguimiento 90 €/mes), ficha de Google 120 €, carta
-  digital 29 €/mes (alta 99 €; servilleteros 19 € cada uno), tienda online 1.490 €, tótem 79 € (49 € los siguientes),
+  digital 29 €/mes (alta 99 €; servilleteros 19 € cada uno), pedidos desde la mesa 69 €/mes con la carta incluida
+  (alta 149 €), tienda online 1.490 €, tótem 79 € (49 € los siguientes),
   apps 2.900 €, paquete hostelería 690 € + carta, paquete comercios 890 €.
 - SEO y GEO: títulos con lugar y precio, FAQ con la pregunta del precio, datos estructurados (Offer,
   BreadcrumbList, FAQPage, WebSite, SoftwareApplication), `llms.txt` y clave de IndexNow

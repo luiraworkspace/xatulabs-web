@@ -5,6 +5,7 @@ import Icono from '../components/Icono.astro';
 import Llamada from '../components/Llamada.astro';
 import Subrayado from '../components/Subrayado.astro';
 import FlechaMano from '../components/FlechaMano.astro';
+import PanelTablet from '../components/PanelTablet.astro';
 import XatuAsoma from '../components/XatuAsoma.astro';
 import { SERVICIOS, OBJETIVOS } from '../datos/servicios';
 
@@ -52,7 +53,7 @@ const porObjetivo = (o: string) => SERVICIOS.filter((s) => s.objetivo === o);
           <Icono nombre="plato" clase="icono" />
           <h3>Bares, restaurantes y sidrerías</h3>
           <p>La carta en el móvil del cliente, servilleteros con tu carta y tu imagen, un tótem en la barra para las reseñas y tu web con la ficha de Google.</p>
-          <ul><li>Carta QR y NFC</li><li>Servilleteros</li><li>Tótem de reseñas</li><li>Web</li></ul>
+          <ul><li>Carta QR y NFC</li><li>Pedidos desde la mesa</li><li>Servilleteros</li><li>Tótem de reseñas</li><li>Web</li></ul>
           <span class="enlace-flecha">Lo de hostelería <Icono nombre="flecha" clase="icono icono--peque" /></span>
         </a>
         <a class="puerta" href="/comercios/">
@@ -64,6 +65,19 @@ const porObjetivo = (o: string) => SERVICIOS.filter((s) => s.objetivo === o);
         </a>
       </div>
       <p class="otra-cosa">¿Lo tuyo es otra cosa? También hacemos <a href="/servicios/apps-y-juegos/">apps y juegos a medida</a>.</p>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="titulo-pedidos">
+    <div class="envoltura dos">
+      <div>
+        <p class="nota">nuevo, pa hostelería</p>
+        <h2 id="titulo-pedidos">Que pidan desde la mesa</h2>
+        <p class="entradilla">El cliente escanea el QR, pide o llama al camarero, y a ti te suena en la tablet de la barra. Con tu carta incluida y sin cambiar de TPV.</p>
+        <p><strong>69 € + IVA al mes.</strong> Alta y puesta en marcha: 149 € + IVA, una vez.</p>
+        <p class="heroe-botones"><a class="boton" href="/servicios/pedidos-en-mesa/">Ver cómo funciona</a></p>
+      </div>
+      <PanelTablet vista="pedidos" alt="Panel de pedidos en una tablet, con dos mesas llamando al camarero y cinco pedidos en curso" />
     </div>
   </section>
 

@@ -25,12 +25,13 @@ ${servicios}
 
 ## Paquetes por sector
 
-- [Hostelería](${SITIO.url}/hosteleria/): web, ficha de Google y un tótem de reseñas, desde 690 € + IVA, una vez (por separado, 789 €). La carta digital va aparte, desde 29 € + IVA al mes. Para bares, restaurantes y sidrerías.
+- [Hostelería](${SITIO.url}/hosteleria/): web, ficha de Google y un tótem de reseñas, desde 690 € + IVA, una vez (por separado, 789 €). La carta digital va aparte, desde 29 € + IVA al mes, o 69 € + IVA al mes con pedidos desde la mesa. Para bares, restaurantes y sidrerías.
 - [Comercios](${SITIO.url}/comercios/): web, ficha de Google, SEO y GEO y un tótem de reseñas, desde 890 € + IVA, una vez (por separado, 1.079 €). La tienda online va aparte.
 
 ## Datos útiles
 
 - Carta digital: el cliente escanea el QR o acerca el móvil al NFC y la ve en el navegador, sin descargar ninguna app. Lleva la imagen del local, fotos, iconos de alérgenos con un filtro para ocultar platos y varios idiomas. El propio restaurante cambia platos y precios al momento.
+- Pedidos desde la mesa: el cliente pide, llama al camarero o pide la cuenta desde el móvil con el QR de su mesa, sin descargar ninguna app. El local lo lleva en un panel para tablet, móvil u ordenador (carta, pedidos y mesas). No es un TPV ni emite facturas: el local sigue usando el suyo. El montaje lleva 1 o 2 días de trabajo desde que se recibe el material.
 - Tótem de reseñas: cada uno se hace a medida (peana de madera y placa de metacrilato con el logo del negocio). Al acercar el móvil o escanear el QR se abre directamente la pantalla para dejar una reseña en Google. Pago único, sin cuotas.
 - GEO: preparar el negocio para que lo citen los asistentes de IA (ChatGPT, Gemini, el modo IA de Google), además de salir en Google (SEO).
 

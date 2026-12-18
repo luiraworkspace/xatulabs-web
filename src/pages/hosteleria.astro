@@ -1,6 +1,7 @@
 ---
 import XatuAsoma from '../components/XatuAsoma.astro';
 import Base from '../layouts/Base.astro';
+import PanelTablet from '../components/PanelTablet.astro';
 import Movil from '../components/Movil.astro';
 import TarjetaServicio from '../components/TarjetaServicio.astro';
 import Faq from '../components/Faq.astro';
@@ -12,7 +13,7 @@ import { servicio } from '../datos/servicios';
 import { correoCon } from '../datos/sitio';
 const lista = ['carta-digital', 'totem-resenas', 'paginas-web', 'ficha-de-google'].map(servicio);
 const preguntas = [
-  { p: '¿Cuánto cuesta todo junto?', r: 'El paquete de hostelería (web, ficha de Google y un tótem de reseñas) cuesta desde 690 € + IVA, una vez; por separado serían 789 €. La carta digital va aparte: desde 29 € + IVA al mes, con un alta de 99 €.' },
+  { p: '¿Cuánto cuesta todo junto?', r: 'El paquete de hostelería (web, ficha de Google y un tótem de reseñas) cuesta desde 690 € + IVA, una vez; por separado serían 789 €. La carta digital va aparte: desde 29 € + IVA al mes, con un alta de 99 €. Si además quieres que pidan desde la mesa, 69 € + IVA al mes con la carta incluida y un alta de 149 €.' },
   { p: '¿Tengo que contratarlo todo?', r: 'No. Cada pieza funciona sola. Juntas funcionan mejor, y por eso las ofrecemos también en paquete.' },
   { p: '¿Sirve para un bar pequeño?', r: 'Sí. Para un bar con diez mesas, una carta en el móvil y un tótem en la barra ya se notan.' },
   { p: '¿Quién cambia la carta cuando cambia el menú?', r: 'Tú, desde tu cuenta y en un minuto. Si un día no puedes, nos lo pides.' },
@@ -51,7 +52,20 @@ const esquema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnt
     </div>
   </section>
 
-  <section class="seccion" id="paquete" aria-labelledby="titulo-paquete">
+  <section class="seccion" aria-labelledby="titulo-pedidos">
+    <div class="envoltura dos dos--invertido">
+      <div>
+        <p class="nota">nuevo</p>
+        <h2 id="titulo-pedidos">¿La terraza llena y no llegáis a todas las mesas?</h2>
+        <p class="entradilla">Con los pedidos desde la mesa, el cliente pide, llama al camarero o pide la cuenta desde su móvil. Tú lo ves en una tablet, mesa por mesa.</p>
+        <p><strong>69 € + IVA al mes</strong>, con la carta digital incluida. Alta y puesta en marcha: 149 € + IVA, una vez.</p>
+        <p class="heroe-botones"><a class="boton" href="/servicios/pedidos-en-mesa/">Ver los pedidos desde la mesa</a></p>
+      </div>
+      <PanelTablet vista="mesas" alt="Panel de mesas en una tablet: ocho mesas con su importe y su estado, sin pagar, pagada o reservada" />
+    </div>
+  </section>
+
+  <section class="seccion seccion--papel2" id="paquete" aria-labelledby="titulo-paquete">
     <div class="envoltura">
       <div class="seccion-cabeza">
         <h2 id="titulo-paquete">El paquete de hostelería</h2>
@@ -61,7 +75,7 @@ const esquema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnt
     </div>
   </section>
 
-  <section class="seccion seccion--papel2" aria-labelledby="titulo-precio-paquete">
+  <section class="seccion" aria-labelledby="titulo-precio-paquete">
     <div class="envoltura incluye-rejilla">
       <div>
         <h2 id="titulo-precio-paquete">Cuánto cuesta</h2>

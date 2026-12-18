@@ -1,6 +1,7 @@
 ---
 import PaginaServicio from '../../layouts/PaginaServicio.astro';
 import Movil from '../../components/Movil.astro';
+import Icono from '../../components/Icono.astro';
 import Qr from '../../components/Qr.astro';
 import { SITIO } from '../../datos/sitio';
 ---
@@ -20,6 +21,7 @@ import { SITIO } from '../../datos/sitio';
   preguntas={[
     { p: '¿El cliente tiene que descargar una app?', r: 'No. El QR o el NFC abren la carta en el navegador del móvil, como una página web.' },
     { p: '¿Puedo cambiar precios y platos yo mismo?', r: 'Sí. Entras con tu cuenta desde el móvil o el ordenador, cambias lo que quieras y el cliente lo ve al momento. Si prefieres que lo hagamos nosotros, nos escribes.' },
+    { p: '¿Se puede pedir desde la carta?', r: 'Sí, con los pedidos desde la mesa: 69 € + IVA al mes con la carta incluida. Puedes empezar solo con la carta y activarlos más adelante.' },
     { p: '¿Qué es el NFC?', r: 'Es lo mismo que usa el móvil para pagar con tarjeta. El cliente acerca el móvil al soporte y se abre la carta, sin tener que enfocar el QR. Lo tienen casi todos los móviles actuales.' },
     { p: '¿Sirve para cumplir con la información de alérgenos?', r: 'La carta muestra los alérgenos que tú indiques en cada plato. Qué alérgenos lleva cada plato lo sabes tú; nosotros te lo ponemos fácil para que esté siempre al día.' },
     { p: '¿Y si quiero dejar la suscripción?', r: 'La cuota cubre el alojamiento y el mantenimiento de la carta mientras la uses. Las condiciones de baja van por escrito en la propuesta, antes de empezar.' },
@@ -56,6 +58,7 @@ import { SITIO } from '../../datos/sitio';
         <h2>Una carta hecha para ti, no una plantilla genérica</h2>
         <p>Todas nuestras cartas funcionan igual por dentro, y por eso son rápidas, fiables y baratas de mantener. Por fuera, cada una lleva la imagen de su restaurante: logo, colores, fotos y tono.</p>
         <p>Y si mañana abres otro local, se duplica en un momento.</p>
+        <p><a class="enlace-flecha" href="/servicios/pedidos-en-mesa/">¿Y que pidan desde la mesa? <Icono nombre="flecha" clase="icono icono--peque" /></a></p>
       </div>
     </div>
   </section>

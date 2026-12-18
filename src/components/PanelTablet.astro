@@ -1,0 +1,8 @@
+---
+// Tablet con una captura real del panel (restaurante de demostración, Casa Xatu).
+interface Props { vista: 'pedidos' | 'mesas'; alt: string; diferida?: boolean }
+const { vista, alt, diferida = true } = Astro.props;
+---
+<div class="tablet">
+  <img src={`/assets/pedidos/panel-${vista}.webp`} width="1200" height="834" alt={alt} loading={diferida ? 'lazy' : 'eager'}>
+</div>
